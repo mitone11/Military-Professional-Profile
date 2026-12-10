@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}
+Configuratore uniformi - MPP
+{% endblock %}
+
+{% block page_container_class %}
+page-container
+{% endblock %}
+
+{% block head %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/uniforms.css') }}">
+{% endblock %}
+
+{% block header_title %}
+MPP - Configuratore uniformi
+{% endblock %}
+
+{% block header_action %}
+<a href="{{ url_for('main.uniforms.uniformi') }}" class="header-button">
+    ← Torna indietro
+</a>
+{{ super() }}
+{% endblock %}
+
+{% block content %}
+<main class="page-content">
+
+<div class="uniformi-page">
+
+    <div class="uniformi-header">
+        <div class="header-text">
+            <h1>Configuratore uniformi</h1>
+            <p>
+                Seleziona una parte dell'uniforme per visualizzarne
+                le caratteristiche e modificarne gli elementi.
+            </p>
+        </div>
+    </div>
+
+    <div class="uniformi-layout">
+
+        <!-- FIGURA INTERATTIVA -->
+        <section
+            class="uniforme-container"
+            aria-label="Figura interattiva"
+        >
+
+            <div class="uniforme-toolbar">
+                <button
+                    type="button"
+                    class="change-svg-button"
+                    id="change-svg-button"
+                >
+                    Passa alla figura donna
+                </button>
+
+                <button
+                    type="button"
+                    class="uniforme-action-button"
+                    id="export-jpg-button"
+                >
+                    Esporta JPG
+                </button>
+
+                <button
+                    type="button"
+                    class="uniforme-action-button uniforme-action-button--accent"
+                    id="set-profile-photo-button"
+                    data-endpoint="{{ url_for('main.uniforms.salva_foto_profilo_uniforme') }}"
+                >
+                    Usa come foto profilo
+                </button>
+            </div>
+
+            <div
+                id="uniforme-action-feedback"
+                class="uniforme-action-feedback"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></div>
+
+            <!-- SVG INCORPORATO DIRETTAMENTE NELL'HTML -->
+            <div id="uniforme-viewer">
+                {{ uniforme_svg | safe }}
+            </div>
+
+            <!-- MESSAGGIO ALTERNATIVO -->
+            <div
+                id="uniforme-fallback"
+                class="uniforme-loading"
+                hidden
+            >
+                <p>
+                    Non sono riuscito a generare l'uniforme.
+                    Puoi comunque consultare la pagina con
+                    le informazioni sulle uniformi.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- PANNELLO LATERALE -->
+        <aside class="uniformi-sidebar">
+
+            <div class="uniformi-sidebar-header">
+
+                <h2 id="uniforme-titolo">
+                    Uniforme ordinaria
+                </h2>
+
+                <p id="uniforme-descrizione">
+                    Seleziona un elemento della figura per iniziare.
+                </p>
+
+            </div>
+
+            <div id="uniforme-opzioni" class="uniformi-opzioni">
+                <div id="uniforme-categorie" class="uniforme-categorie"></div>
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+</main>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script
+    src="{{ url_for('static', filename='js/uniform_configurator.js') }}"
+    defer
+></script>
+<script
+    src="{{ url_for('static', filename='js/uniform_export.js') }}"
+    defer
+></script>
+{% endblock %}

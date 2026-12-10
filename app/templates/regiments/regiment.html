@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}{{ reggimento.nome }} - MPP{% endblock %}
+
+{% block head %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/career.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/regiment.css') }}">
+{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+
+<div class="regiment-page">
+
+    <!-- INTESTAZIONE REGGIMENTO -->
+    <div class="career-header regiment-header">
+
+        <div class="career-photo-regiment">
+
+            {% if reggimento.simbolo %}
+            <img
+                src="{{ reggimento.simbolo | media_url }}"
+                alt="Stemma {{ reggimento.nome }}"
+                class="regiment-image"
+            >
+            {% else %}
+            <span class="regiment-no-image">🏛️</span>
+            {% endif %}
+
+        </div>
+
+        <div class="career-info">
+
+            <h1>{{ reggimento.nome }}</h1>
+
+            <p>
+                {{ reggimento.sede or "Sede non specificata" }}
+            </p>
+
+            {% if reggimento.descrizione %}
+            <p class="regiment-short-description">
+                {{ reggimento.descrizione }}
+            </p>
+            {% endif %}
+
+        </div>
+
+        <div class="career-navigation">
+
+            <a href="{{ url_for('main.regiments.mappa_reggimenti') }}"
+               class="career-back-button">
+                ← Torna alla mappa
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- STORIA -->
+    <section class="regiment-card">
+
+        <div class="regiment-card-header">
+            <h2>Storia del reparto</h2>
+        </div>
+
+        <div class="regiment-card-body">
+
+            {% if reggimento.storia %}
+            <p class="regiment-history">
+                {{ reggimento.storia }}
+            </p>
+            {% else %}
+            <p class="regiment-empty">
+                La storia del reparto non è ancora disponibile.
+            </p>
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- INFORMAZIONI GENERALI -->
+    <section class="regiment-card">
+
+        <div class="regiment-card-header">
+            <h2>Informazioni generali</h2>
+        </div>
+
+        <div class="regiment-card-body">
+
+            <div class="regiment-info-grid">
+
+                <div class="regiment-info-item">
+                    <span class="regiment-label">Denominazione</span>
+                    <span>{{ reggimento.nome }}</span>
+                </div>
+
+                <div class="regiment-info-item">
+                    <span class="regiment-label">Sede</span>
+                    <span>{{ reggimento.sede or "Non specificata" }}</span>
+                </div>
+
+                <div class="regiment-info-item">
+                    <span class="regiment-label">Coordinate</span>
+                    <span>
+                        {% if reggimento.latitudine is not none
+                              and reggimento.longitudine is not none %}
+                            <a href="https://www.google.com/maps/dir/?api=1&destination={{ reggimento.latitudine }},{{ reggimento.longitudine }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               title="Ottieni indicazioni">
+                                {{ reggimento.latitudine }},
+                                {{ reggimento.longitudine }} ↗
+                            </a>
+                        {% else %}
+                            Non disponibili
+                        {% endif %}
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block footer %}{% endblock %}

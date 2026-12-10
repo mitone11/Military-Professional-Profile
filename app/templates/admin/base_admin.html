@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Pannello amministrativo - MPP{% endblock %}
+
+{% block page_container_class %}page-container{% endblock %}
+
+{% block header_title %}MPP - Pannello amministrativo{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/main_dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_regiments.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_panel.css') }}">
+{% block admin_head %}{% endblock %}
+{% endblock %}
+
+{% block header_action %}
+{% block admin_back_button %}
+<a href="{{ url_for('admin.dashboard') }}" class="header-button">
+    ← Pannello amministrativo
+</a>
+{% endblock %}
+{{ super() }}
+{% endblock %}
+
+{% block content %}
+<main class="page-content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="admin-flash-list" role="status" aria-live="polite">
+        {% for category, message in messages %}
+        <div class="admin-flash admin-flash-{{ category }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <div class="admin-page-wrapper">
+        {% block admin_content %}{% endblock %}
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+{% include "admin/_confirm_popup.html" %}
+<script src="{{ url_for('static', filename='js/admin_confirm.js') }}"></script>
+{% block admin_scripts %}{% endblock %}
+{% endblock %}

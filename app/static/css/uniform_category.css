@@ -1,0 +1,187 @@
+
+/* =========================================
+   CONTENITORE CATEGORIE
+========================================= */
+
+.category-section {
+    width: 100%;
+    max-width: 1500px;
+    box-sizing: border-box;
+
+    margin: 30px auto 45px;
+    padding: 0 35px;
+}
+
+/* Prima categoria: spazio per l'header */
+.category-section:first-of-type {
+    margin-top: 130px;
+}
+
+.category-section h2 {
+    font-size: 24px;
+    margin: 0 0 22px;
+    padding-bottom: 10px;
+
+    color: #1b344d;
+    border-bottom: 2px solid #1b344d;
+}
+
+
+/* =========================================
+   GRIGLIA DEGLI ELEMENTI
+========================================= */
+
+.category-grid {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(180px, 220px)
+    );
+
+    justify-content: start;
+    gap: 20px;
+
+    width: 100%;
+}
+
+
+/* =========================================
+   CARD
+========================================= */
+
+.category-card {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 245px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 18px 12px;
+
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 14px;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   IMMAGINI
+========================================= */
+
+.category-image {
+    width: 100%;
+    height: 140px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.category-image img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 125px;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* =========================================
+   NOMI ELEMENTI
+========================================= */
+
+.category-card h3 {
+    width: 100%;
+    min-height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 12px 0 0;
+
+    color: #1b344d;
+    font-size: 15px;
+    line-height: 1.3;
+
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+    .category-section {
+        padding: 0 25px;
+    }
+
+    .category-section:first-of-type {
+        margin-top: 125px;
+    }
+
+    .gradi-grid {
+        grid-template-columns: repeat(
+            auto-fill,
+            minmax(145px, 200px)
+        );
+
+        gap: 14px;
+    }
+}
+
+
+/* =========================================
+   SMARTPHONE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .category-section {
+        padding: 0 18px;
+        margin-bottom: 35px;
+    }
+
+    .category-section:first-of-type {
+        margin-top: 145px;
+    }
+
+    .category-section h2 {
+        font-size: 21px;
+    }
+
+    .gradi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .category-card {
+        min-height: 215px;
+        padding: 12px 8px;
+    }
+
+    .category-image {
+        height: 120px;
+    }
+
+    .category-image img {
+        max-height: 110px;
+    }
+
+    .grado-card h3 {
+        font-size: 13px;
+    }
+}

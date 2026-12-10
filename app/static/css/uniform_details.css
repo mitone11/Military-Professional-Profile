@@ -1,0 +1,176 @@
+/* =========================================
+   SEZIONE E GRIGLIA ANTEPRIMA
+========================================= */
+
+.details-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.details-section-header h2 {
+    margin: 0 0 6px;
+}
+
+.details-section-header p {
+    margin: 0;
+}
+
+.details-more-link {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: #1b344d;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.details-more-link:hover {
+    background: #294966;
+    color: white;
+    text-decoration: none;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+
+
+/* =========================================
+   CARD
+========================================= */
+
+.details-card {
+    min-width: 0;
+    min-height: 245px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 16px 12px;
+
+    border-radius: 14px;
+    background: white;
+    border: 1px solid #ddd;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   AREA IMMAGINI
+========================================= */
+
+.details-card .image-container {
+    width: 100%;
+    height: 130px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.details-card img {
+    display: block;
+
+    width: 220px;
+    height: 110px;
+
+    max-width: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   TITOLI
+========================================= */
+
+.details-card h3 {
+    width: 100%;
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: clamp(12px, 1vw, 16px);
+    line-height: 1.3;
+
+    text-align: center;
+
+    margin: 10px 0 0;
+
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+    .details-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+    .details-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================
+   SMARTPHONE
+========================================= */
+
+@media (max-width: 550px) {
+    .details-section-header {
+        align-items: center;
+    }
+
+    .details-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .details-card {
+        min-height: 220px;
+        padding: 12px 10px;
+    }
+
+    .details-card .image-container {
+        height: 120px;
+    }
+
+    .details-card img {
+        width: 200px;
+        height: 100px;
+    }
+
+    .details-card h3 {
+        font-size: 14px;
+        min-height: 42px;
+    }
+}

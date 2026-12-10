@@ -1,0 +1,112 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}
+{% if elemento %}Modifica {{ cfg.singolare }}{% else %}Nuovo {{ cfg.singolare }}{% endif %} - MPP
+{% endblock %}
+
+{% block header_title %}
+MPP - {% if elemento %}Modifica {{ cfg.singolare }}{% else %}Nuovo {{ cfg.singolare }}{% endif %}
+{% endblock %}
+
+{% block admin_back_button %}
+<a href="{{ url_for('admin.lista_catalogo', categoria=categoria) }}"
+   class="header-button">
+    ← Torna a {{ cfg.titolo }}
+</a>
+{% endblock %}
+
+{% block admin_content %}
+
+<h1 class="admin-regiments-title">
+    {% if elemento %}Modifica {{ cfg.singolare }}: {{ elemento.nome }}{% else %}Aggiungi {{ cfg.singolare }}{% endif %}
+</h1>
+<p class="admin-regiments-description">{{ cfg.descrizione }}</p>
+
+<form method="POST" enctype="multipart/form-data" class="admin-regiment-form">
+    <section class="admin-form-card">
+        <h2>Dettagli {{ cfg.singolare }}</h2>
+
+        <div class="admin-form-grid">
+            {% for campo in cfg.campi %}
+            {% set valore = (elemento|attr(campo.nome)) if elemento else '' %}
+            <div class="admin-form-group {% if campo.tipo == 'textarea' or campo.nome == 'nome' %}full-width{% endif %}">
+                <label for="cat-{{ campo.nome }}">
+                    {{ campo.etichetta }}{% if campo.obbligatorio %} *{% endif %}
+                </label>
+
+                {% if campo.tipo == 'textarea' %}
+                <textarea id="cat-{{ campo.nome }}"
+                          name="{{ campo.nome }}"
+                          rows="4"
+                          {% if campo.obbligatorio %}required{% endif %}>{{ valore if valore is not none else '' }}</textarea>
+                {% elif campo.tipo == 'int' %}
+                <input type="number"
+                       id="cat-{{ campo.nome }}"
+                       name="{{ campo.nome }}"
+                       value="{{ valore if valore is not none else '' }}"
+                       {% if campo.obbligatorio %}required{% endif %}>
+                {% else %}
+                <input type="text"
+                       id="cat-{{ campo.nome }}"
+                       name="{{ campo.nome }}"
+                       {% if campo.maxlength %}maxlength="{{ campo.maxlength }}"{% endif %}
+                       value="{{ valore if valore is not none else '' }}"
+                       {% if campo.obbligatorio %}required{% endif %}>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+    </section>
+
+    {% if cfg.cartella_immagine %}
+    <section class="admin-form-card">
+        <h2>Immagine</h2>
+
+        <div class="admin-symbol-preview">
+            {% if elemento and elemento.immagine %}
+                <img id="symbol-preview"
+                     src="{{ elemento.immagine | media_url }}"
+                     alt="Immagine attuale">
+            {% else %}
+                <img id="symbol-preview" alt="Anteprima immagine" hidden>
+                <span id="symbol-placeholder">🖼️</span>
+            {% endif %}
+        </div>
+
+        <div class="admin-form-group">
+            <label for="simbolo_file">Carica immagine (opzionale)</label>
+            <input type="file"
+                   id="simbolo_file"
+                   name="immagine_file"
+                   accept=".png,.jpg,.jpeg,.webp">
+            <small>
+                Formati consentiti: PNG, JPG, JPEG e WEBP. Dimensione massima: 5 MB.
+            </small>
+        </div>
+
+        {% if elemento and elemento.immagine %}
+        <label class="admin-checkbox">
+            <input type="checkbox" name="rimuovi_immagine">
+            Rimuovi l'immagine attuale
+        </label>
+        {% endif %}
+    </section>
+    {% endif %}
+
+    <div class="admin-form-actions">
+        <a href="{{ url_for('admin.lista_catalogo', categoria=categoria) }}"
+           class="admin-cancel-button">
+            Annulla
+        </a>
+        <button type="submit" class="admin-save-button">
+            {% if elemento %}Salva modifiche{% else %}Aggiungi al catalogo{% endif %}
+        </button>
+    </div>
+</form>
+
+{% endblock %}
+
+{% block admin_scripts %}
+<script src="{{ url_for('static', filename='js/admin_panel.js') }}"></script>
+{% endblock %}

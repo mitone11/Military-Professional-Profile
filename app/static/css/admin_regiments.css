@@ -1,0 +1,569 @@
+
+/* ==========================================
+   MPP - GESTIONE REGGIMENTI
+   ========================================== */
+
+.admin-regiments-container {
+    width: 100%;
+    margin-top: 26px;
+    overflow: hidden;
+
+    background: #ffffff;
+    border: 1px solid #e1e6eb;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(20, 43, 65, 0.05);
+    box-sizing: border-box;
+}
+
+/* INTESTAZIONE */
+
+.admin-regiments-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 22px 26px;
+
+    background: #fbfcfd;
+    border-bottom: 1px solid #e7ebef;
+}
+
+.admin-regiments-header h2 {
+    margin: 0;
+    color: #1b3650;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.admin-regiments-header span {
+    color: #58718b;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* TABELLA */
+
+.admin-regiments-list {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    min-width: 850px;
+
+    border-collapse: collapse;
+    text-align: left;
+    background: #ffffff;
+}
+
+.admin-table thead {
+    background: #f5f7f9;
+}
+
+.admin-table th {
+    padding: 16px 20px;
+
+    color: #58718b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+
+    border-bottom: 1px solid #e1e6eb;
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 15px 20px;
+
+    color: #354b60;
+    font-size: 14px;
+    line-height: 1.5;
+
+    border-bottom: 1px solid #edf0f3;
+    vertical-align: middle;
+}
+
+/* COLONNE */
+
+.admin-table th:nth-child(1),
+.admin-table td:nth-child(1) {
+    width: 35%;
+}
+
+.admin-table th:nth-child(2),
+.admin-table td:nth-child(2) {
+    width: 25%;
+}
+
+.admin-table th:nth-child(3),
+.admin-table td:nth-child(3) {
+    width: 13%;
+}
+
+.admin-table th:nth-child(4),
+.admin-table td:nth-child(4) {
+    width: 12%;
+}
+
+.admin-table th:nth-child(5),
+.admin-table td:nth-child(5) {
+    width: 15%;
+}
+
+/* NOME REGGIMENTO */
+
+.admin-table td:first-child {
+    color: #1b3650;
+    font-weight: 650;
+}
+
+/* RIGHE */
+
+.admin-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.admin-table tbody tr:nth-child(even) {
+    background: #fafbfd;
+}
+
+.admin-table tbody tr:hover {
+    background: #f1f5f9;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* STATO */
+
+.status-active,
+.status-inactive {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 12px;
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.status-active {
+    color: #187447;
+    background: #e8f5ed;
+}
+
+.status-inactive {
+    color: #a14b37;
+    background: #fbece8;
+}
+
+/* PAGINA */
+
+.admin-regiments-title {
+    margin: 0;
+    color: #1b3650;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.admin-regiments-description {
+    margin: 7px 0 0;
+    color: #58718b;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .admin-regiments-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .admin-regiments-title {
+        font-size: 23px;
+    }
+
+    .admin-regiments-header h2 {
+        font-size: 17px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 13px 15px;
+    }
+}
+
+/* ==========================================
+   RICERCA E FILTRI
+   ========================================== */
+
+.admin-regiments-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px 26px;
+
+    background: #ffffff;
+    border-bottom: 1px solid #e7ebef;
+}
+
+.admin-search-wrapper {
+    flex: 1;
+    max-width: 450px;
+}
+
+.admin-search-wrapper input {
+    width: 100%;
+    padding: 12px 15px;
+
+    color: #354b60;
+    background: #ffffff;
+
+    border: 1px solid #dce3ea;
+    border-radius: 8px;
+
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-search-wrapper input:focus,
+.admin-filter-wrapper select:focus {
+    border-color: #5579a5;
+    box-shadow: 0 0 0 3px rgba(85, 121, 165, 0.12);
+}
+
+.admin-filter-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #58718b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.admin-filter-wrapper select {
+    padding: 11px 14px;
+
+    color: #354b60;
+    background: #ffffff;
+
+    border: 1px solid #dce3ea;
+    border-radius: 8px;
+
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+/* ==========================================
+   PULSANTE AGGIUNTA
+   ========================================== */
+
+.admin-add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 18px;
+
+    color: #ffffff;
+    background: #1b3650;
+
+    border: 1px solid #1b3650;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: all 0.2s ease;
+}
+
+.admin-add-button:hover {
+    color: #ffffff;
+    background: #294d70;
+    border-color: #294d70;
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   FOOTER TABELLA
+   ========================================== */
+
+.admin-regiments-footer {
+    padding: 14px 26px;
+
+    color: #8291a0;
+    background: #fbfcfd;
+
+    border-top: 1px solid #e7ebef;
+    font-size: 13px;
+}
+
+/* RISULTATI VUOTI */
+
+.admin-table tr[hidden] {
+    display: none;
+}
+
+.admin-action-placeholder {
+    color: #8291a0;
+    font-size: 13px;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    .admin-regiments-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .admin-search-wrapper {
+        max-width: none;
+    }
+
+    .admin-filter-wrapper {
+        justify-content: space-between;
+    }
+
+    .admin-regiments-header {
+        align-items: stretch;
+    }
+
+    .admin-add-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}
+
+/* ==========================================
+   FORM REGGIMENTO
+   ========================================== */
+
+.admin-regiment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.admin-form-card {
+    padding: 25px 28px;
+
+    background: #ffffff;
+    border: 1px solid #e1e6eb;
+    border-radius: 14px;
+
+    box-shadow: 0 3px 12px rgba(20, 43, 65, 0.04);
+}
+
+.admin-form-card h2 {
+    margin: 0 0 22px;
+    padding-bottom: 14px;
+
+    color: #1b3650;
+    font-size: 19px;
+
+    border-bottom: 1px solid #e7ebef;
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.admin-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.admin-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.admin-form-group label {
+    color: #354b60;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.admin-form-group input,
+.admin-form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+
+    color: #354b60;
+    background: #ffffff;
+
+    border: 1px solid #dce3ea;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-form-group textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.admin-form-group input:focus,
+.admin-form-group textarea:focus {
+    border-color: #5579a5;
+    box-shadow: 0 0 0 3px rgba(85, 121, 165, 0.12);
+}
+
+.admin-form-group small {
+    color: #8291a0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.admin-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+
+    color: #354b60;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-checkbox input {
+    width: 17px;
+    height: 17px;
+    accent-color: #1b3650;
+}
+
+.admin-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.admin-save-button,
+.admin-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 22px;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.admin-save-button {
+    color: #ffffff;
+    background: #1b3650;
+    border: 1px solid #1b3650;
+}
+
+.admin-save-button:hover {
+    background: #294d70;
+}
+
+.admin-cancel-button {
+    color: #475569;
+    background: #ffffff;
+    border: 1px solid #dce3ea;
+}
+
+.admin-cancel-button:hover {
+    background: #f1f5f9;
+}
+
+@media (max-width: 650px) {
+
+    .admin-form-card {
+        padding: 19px;
+    }
+
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form-group.full-width {
+        grid-column: auto;
+    }
+
+    .admin-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .admin-save-button,
+    .admin-cancel-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* ==========================================
+   MODIFICA SIMBOLO
+   ========================================== */
+
+.admin-symbol-preview {
+    width: 180px;
+    height: 140px;
+    margin-bottom: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f8fafc;
+    border: 1px solid #e1e6eb;
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+.admin-symbol-preview img {
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    object-fit: contain;
+    box-sizing: border-box;
+}
+
+.admin-symbol-preview span {
+    font-size: 55px;
+}

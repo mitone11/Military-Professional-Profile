@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard MPP
+{% endblock %}
+
+{% block page_container_class %}
+page-container
+{% endblock %}
+
+{% block head %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/main_dashboard.css') }}">
+{% endblock %}
+
+{% block header_title %}
+MPP - Dashboard
+{% endblock %}
+
+{% block content %}
+
+<main class="page-content">
+
+    {% block page_content %}
+
+    <section>
+        <h2>Benvenuto, {{ current_user.email }}!</h2>
+        <h3>Scegli cosa fare:</h3>
+    </section>
+    <section>
+        <div class="dashboard-container">
+
+            {% for sezione in sezioni %}
+            <a class="dashboard-card" href="{{ sezione.url }}">
+                <div class="card-icon">{{ sezione.emoji }}</div>
+                <h3>{{ sezione.titolo }}</h3>
+                <p>{{ sezione.descrizione }}</p>
+            </a>
+            {% endfor %}
+
+        </div>
+    </section>
+
+    {% endblock %}
+
+</main>
+
+{% endblock %}

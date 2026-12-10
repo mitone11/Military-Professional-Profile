@@ -1,0 +1,174 @@
+<!--struttura comune della pagina carriera, intestazione del profilo e visualizzazione dinamica delle sezioni.-->
+{% extends "base.html" %}
+
+{% block title %}Carriera - MPP{% endblock %}
+
+{% block head %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/career.css') }}">
+{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+<main class="career-page">
+    <!-- nell'header mettiamo la foto profilo, nome, grado, reggimento e email + pulsante per tornare alla dashboard -->
+    <div class="career-header">
+
+        <div class="career-photo">
+            {% if profile.foto %}
+            <img src="{{ profile.foto | media_url }}"
+                 alt="Foto profilo">
+            {% else %}
+            <span>👤</span>
+            {% endif %}
+        </div>
+
+
+        <div class="career-info">
+            <h1>
+                {% block career_heading %}
+                {{ profile.nome }} {{ profile.cognome }}
+                {% endblock %}
+            </h1>
+
+            <p>
+                {% if profile.rank %}
+                {{ profile.rank.nome }}
+                {% else %}
+                Grado non specificato
+                {% endif %}
+
+                ·
+
+                {% if profile.regiment %}
+                {{ profile.regiment.nome }}
+                {% else %}
+                Reggimento non specificato
+                {% endif %}
+            </p>
+            <p>
+                Email istituzionale:
+                {% if profile.user and profile.user.email %}
+                <a href="mailto:{{ profile.user.email }}">
+                    {{ profile.user.email }}
+                </a>
+                {% else %}
+                Email non specificata
+                {% endif %}
+            </p>
+
+        </div>
+        <div class="career-photo-regiment">
+            {% if profile.regiment and profile.regiment.simbolo %}
+            <img
+                    src="{{ profile.regiment.simbolo | media_url }}"
+                    alt="Stemma {{ profile.regiment.nome }}"
+                    class="regiment-image"
+            >
+            {% endif %}
+        </div>
+
+
+        <div class="career-navigation">
+
+            <div class="career-actions">
+
+                {% block career_actions %}
+                {% endblock %}
+
+                <a href="{{ url_for(pagina_precedente) }}"
+                   class="career-back-button">
+                    ← Torna a {{ nome_pagina_precedente }}
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="career-flash-list" role="status" aria-live="polite">
+        {% for category, message in messages %}
+        <div class="career-flash career-flash-{{ category }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- POPUP E CONTENUTI CAREER PERSONALI -->
+
+    {% block career_modals %}
+    {% endblock %}
+
+    <!-- SEZIONI CARRIERA -->
+    <!-- Per ogni sezione: crea un pulsante, mostra il titolo, crea un contenitore espandibile,
+    attraversa i dati della sezione e mostra nome e dettagli -->
+    {% block career_sections %}
+
+    <div class="career-sections">
+
+        {% for titolo, dati in sezioni.items() %}
+
+        <button type="button"
+                class="career-section-button"
+                data-section="{{ loop.index }}">
+
+        <span class="career-section-title">
+            {{ titolo }}
+        </span>
+
+            <svg class="career-arrow"
+                 viewBox="0 0 24 24"
+                 aria-hidden="true">
+
+                <path d="M6 9l6 6 6-6"/>
+
+            </svg>
+
+        </button>
+
+        <div class="career-section-content"
+             id="section-{{ loop.index }}">
+
+            <ul class="career-data-list">
+
+                {% for dato in dati %}
+
+                <li>{{ dato.etichetta }}</li>
+
+                {% else %}
+
+                <li>Nessun dato trovato in {{ titolo }}.</li>
+
+                {% endfor %}
+
+            </ul>
+
+            {% block career_section_extra scoped %}{% endblock %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+{% endblock %}
+
+</main>
+{% endblock %}
+
+{% block footer %}{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/career.js') }}"></script>
+
+{% block career_personal_scripts %}
+{% endblock %}
+
+{% endblock %}

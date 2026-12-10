@@ -1,0 +1,67 @@
+<!-- Template riutilizzabili per i 4 mini-form di aggiunta voce carriera -->
+{% for nome_sezione, configurazione in campi_aggiunta.items() %}
+<template id="career-tpl-{{ loop.index0 }}" data-section-name="{{ nome_sezione }}">
+    <form class="admin-career-item" data-career-section="{{ nome_sezione }}">
+        <input type="hidden" name="sezione" value="{{ nome_sezione }}">
+
+        <div class="admin-career-item-header">
+            <h3>{{ nome_sezione }}</h3>
+            <button type="button" class="admin-btn-reject admin-career-remove">
+                × Chiudi
+            </button>
+        </div>
+
+        <div class="admin-form-grid">
+            {% for campo in configurazione.campi %}
+            <div class="admin-form-group {% if campo.tipo == 'textarea' %}full-width{% endif %}">
+                {% if campo.tipo == "date" and campo.nome == "data_fine" and nome_sezione in ["Incarichi", "Corsi"] %}
+                <div class="admin-date-header">
+                    <label>{{ campo.etichetta }}</label>
+                    <label class="admin-in-corso-label">
+                        <input type="checkbox"
+                               name="in_corso"
+                               value="1"
+                               data-in-corso>
+                        In corso
+                    </label>
+                </div>
+                {% else %}
+                <label>{{ campo.etichetta }}{% if campo.obbligatorio %} *{% endif %}</label>
+                {% endif %}
+
+                {% if campo.tipo == "select" %}
+                <select name="{{ campo.nome }}" {% if campo.obbligatorio %}required{% endif %}>
+                    <option value="">Seleziona {{ campo.etichetta|lower }}</option>
+                    {% for opt in campo.opzioni %}
+                    <option value="{{ opt.id }}">{{ opt.nome }}</option>
+                    {% endfor %}
+                </select>
+                {% elif campo.tipo == "date" %}
+                <input type="{% if nome_sezione in ['Incarichi', 'Corsi'] %}month{% else %}date{% endif %}"
+                       name="{{ campo.nome }}"
+                       data-date-field="{{ campo.nome }}"
+                       min="{% if nome_sezione in ['Incarichi', 'Corsi'] %}{{ min_date[:7] }}{% else %}{{ min_date }}{% endif %}"
+                       {% if campo.obbligatorio %}required{% endif %}>
+                {% elif campo.tipo == "text" %}
+                <input type="text"
+                       name="{{ campo.nome }}"
+                       {% if campo.obbligatorio %}required{% endif %}>
+                {% elif campo.tipo == "textarea" %}
+                <textarea name="{{ campo.nome }}"
+                          rows="3"
+                          {% if campo.obbligatorio %}required{% endif %}></textarea>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="admin-career-feedback" hidden></div>
+
+        <div class="admin-form-actions">
+            <button type="submit" class="admin-btn-approve">
+                Salva {{ nome_sezione|lower }}
+            </button>
+        </div>
+    </form>
+</template>
+{% endfor %}

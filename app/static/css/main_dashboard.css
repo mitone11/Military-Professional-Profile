@@ -1,0 +1,121 @@
+
+/* ==========================================
+   MPP - STILE GENERALE DASHBOARD
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F3F5F7;
+    color: #344054;
+}
+
+/* ==========================================
+   STRUTTURA GENERALE
+========================================== */
+
+.page-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================
+   CONTENUTO PRINCIPALE
+========================================== */
+
+.page-content {
+    flex: 1;
+    padding-top: 110px;
+    padding-bottom: 90px;
+}
+
+.page-content section {
+    padding: 25px 50px;
+}
+
+.page-content section h2 {
+    margin: 10px 0;
+    color: #19334D;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+/* ==========================================
+   GRIGLIA DASHBOARD
+========================================== */
+
+.dashboard-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+/* ==========================================
+   CARD DASHBOARD
+========================================== */
+
+.dashboard-card {
+    padding: 25px;
+
+    background-color: #FFFFFF;
+    color: #344054;
+
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+
+    text-decoration: none;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.card-icon {
+    margin-bottom: 15px;
+    font-size: 40px;
+}
+
+.dashboard-card h3 {
+    margin: 0 0 15px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.dashboard-card p {
+    font-size: 16px;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-6px);
+    border-color: #B49A63;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .page-content {
+        padding-top: 105px;
+        padding-bottom: 110px;
+    }
+
+    .page-content section {
+        padding: 25px;
+    }
+
+}

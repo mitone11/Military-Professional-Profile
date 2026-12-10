@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}
+Uniformi dell'Esercito Italiano - MPP
+{% endblock %}
+
+{% block page_container_class %}
+page-container
+{% endblock %}
+
+{% block head %}
+{{ super() }}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/main_dashboard.css') }}">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/uniform_details.css') }}">
+{% endblock %}
+
+{% block header_title %}
+MPP - Gradi, nastrini, brevetti e cordini
+{% endblock %}
+
+{% block header_action %}
+<a href="{{ url_for('main.uniforms.uniformi') }}" class="header-button">
+    ← Torna indietro
+</a>
+{{ super() }}
+{% endblock %}
+
+{% block content %}
+<main class="page-content">
+    {% for sezione in sezioni %}
+    <section class="details-section">
+        <div class="details-section-header">
+            <div>
+                <h2>{{ sezione.titolo }}</h2>
+                <p>{{ sezione.descrizione }}</p>
+            </div>
+            <a href="{{ sezione.url }}" class="details-more-link">
+                Vedi tutti →
+            </a>
+        </div>
+
+        <div class="details-grid">
+            {% for dato in sezione.dati %}
+            <article class="details-card">
+                {% if dato.immagine %}
+                <div class="image-container">
+                    <img
+                        src="{{ dato.immagine | media_url }}"
+                        alt="{{ dato.nome }}"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                </div>
+                {% else %}
+                <div class="image-placeholder">
+                    Immagine non disponibile
+                </div>
+                {% endif %}
+
+                <h3>{{ dato.nome }}</h3>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+    {% endfor %}
+</main>
+{% endblock %}

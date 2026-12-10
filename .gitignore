@@ -1,0 +1,17 @@
+# Ambienti virtuali e cache Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Configurazioni locali e segreti
+.env
+.idea/
+.vscode/
+
+# Database e upload runtime
+instance/*.db
+instance/*.db-shm
+instance/*.db-wal
+instance/uploads/

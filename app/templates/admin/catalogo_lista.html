@@ -1,0 +1,101 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Gestione {{ cfg.titolo }} - MPP{% endblock %}
+{% block header_title %}MPP - Gestione {{ cfg.titolo }}{% endblock %}
+
+{% block admin_back_button %}
+<a href="{{ url_for('admin.cataloghi') }}"
+   class="header-button">
+    ← Tutti i cataloghi
+</a>
+{% endblock %}
+
+{% block admin_content %}
+
+<h1 class="admin-regiments-title"> Gestione {{ cfg.titolo }}</h1>
+<p class="admin-regiments-description">{{ cfg.descrizione }}</p>
+
+<div class="admin-regiments-container">
+    <div class="admin-regiments-header">
+        <div>
+            <h2>Voci presenti nel catalogo</h2>
+            <span>Totale: {{ elementi|length }}</span>
+        </div>
+
+        <a href="{{ url_for('admin.nuovo_elemento_catalogo', categoria=categoria) }}"
+           class="admin-add-button">
+            + Aggiungi {{ cfg.singolare }}
+        </a>
+    </div>
+
+    <div class="admin-regiments-toolbar">
+        <div class="admin-search-wrapper">
+            <input type="search"
+                   id="admin-catalog-search"
+                   placeholder="Cerca in {{ cfg.titolo|lower }}..."
+                   autocomplete="off">
+        </div>
+
+    </div>
+
+    <div class="admin-regiments-list">
+        <table class="admin-table admin-generic-table">
+            <thead>
+                <tr>
+                    {% for _campo, etichetta in cfg.colonne %}
+                    <th>{{ etichetta }}</th>
+                    {% endfor %}
+                    <th>Azioni</th>
+                </tr>
+            </thead>
+            <tbody id="admin-catalog-body">
+                {% for el in elementi %}
+                <tr class="admin-catalog-row"
+                    data-search="{{ el.nome|lower }} {% for campo, _ in cfg.colonne %}{{ (el|attr(campo) or '')|string|lower }} {% endfor %}">
+                    {% for campo, _ in cfg.colonne %}
+                    <td>{{ el|attr(campo) if el|attr(campo) is not none else "—" }}</td>
+                    {% endfor %}
+
+                    <td>
+                        <div class="admin-inline-actions">
+                            <a href="{{ url_for('admin.modifica_elemento_catalogo', categoria=categoria, item_id=el.id) }}"
+                               class="admin-btn-primary">
+                                Modifica
+                            </a>
+
+                            <form method="POST"
+                                  action="{{ url_for('admin.elimina_catalogo', categoria=categoria, item_id=el.id) }}"
+                                  data-confirm-title="Elimina {{ cfg.singolare }}"
+                                  data-confirm-message="Confermi di voler eliminare '{{ el.nome }}' dal catalogo?"
+                                  data-confirm-button="Elimina"
+                                  data-confirm-danger="true">
+                                <button type="submit" class="admin-btn-reject">
+                                    Elimina
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="{{ cfg.colonne|length + 1 }}"
+                        style="text-align: center; padding: 26px; color: #64748b;">
+                        Nessuna voce presente nel catalogo.
+                    </td>
+                </tr>
+                {% endfor %}
+                <tr id="admin-catalog-no-results" hidden>
+                    <td colspan="{{ cfg.colonne|length + 1 }}" class="admin-empty-cell">
+                        Nessun risultato corrisponde alla ricerca.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block admin_scripts %}
+<script src="{{ url_for('static', filename='js/admin_panel.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Gestione cataloghi - MPP{% endblock %}
+{% block header_title %}MPP - Gestione cataloghi carriera{% endblock %}
+
+{% block admin_content %}
+
+<h1 class="admin-regiments-title">Cataloghi della piattaforma</h1>
+<p class="admin-regiments-description">
+    Aggiungi, modifica o rimuovi le voci dei cataloghi usati nei profili e nelle richieste di carriera.
+</p>
+
+<section>
+    <div class="dashboard-container admin-catalogs-grid">
+
+        {% for cat in cataloghi %}
+        <a class="dashboard-card" href="{{ url_for('admin.lista_catalogo', categoria=cat.categoria) }}">
+            <div class="card-icon">{{ cat.emoji }}</div>
+            <h3>{{ cat.titolo }}</h3>
+            <p>{{ cat.descrizione }}</p>
+            <span class="admin-card-badge">{{ cat.totale }} voci</span>
+        </a>
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}

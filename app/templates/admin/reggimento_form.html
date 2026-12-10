@@ -1,0 +1,132 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}{{ 'Modifica reggimento' if reggimento else 'Nuovo reggimento' }} - MPP{% endblock %}
+{% block header_title %}MPP - {{ 'Modifica reggimento' if reggimento else 'Nuovo reggimento' }}{% endblock %}
+
+{% block admin_back_button %}
+<a href="{{ url_for('admin.reggimenti') }}" class="header-button">
+    ← Torna ai reggimenti
+</a>
+{% endblock %}
+
+{% block admin_content %}
+<h1 class="admin-regiments-title">{{ 'Modifica reggimento' if reggimento else 'Nuovo reggimento' }}</h1>
+<p class="admin-regiments-description">
+    {{ 'Modifica le informazioni di ' ~ reggimento.nome ~ '.' if reggimento else 'Inserisci le informazioni del nuovo reparto.' }}
+</p>
+
+<form method="POST" enctype="multipart/form-data" class="admin-regiment-form">
+    <!-- INFORMAZIONI GENERALI -->
+    <section class="admin-form-card">
+        <h2>Informazioni generali</h2>
+
+        <div class="admin-form-grid">
+            <div class="admin-form-group full-width">
+                <label for="nome">Denominazione *</label>
+                <input type="text"
+                       id="nome"
+                       name="nome"
+                       value="{{ reggimento.nome if reggimento else '' }}"
+                       placeholder="Es. 187° Reggimento Paracadutisti Folgore"
+                       required>
+            </div>
+
+            <div class="admin-form-group full-width">
+                <label for="sede">Sede</label>
+                <input type="text"
+                       id="sede"
+                       name="sede"
+                       value="{{ reggimento.sede or '' if reggimento else '' }}"
+                       placeholder="Es. Livorno">
+            </div>
+
+            <div class="admin-form-group full-width">
+                <label for="descrizione">Descrizione</label>
+                <textarea id="descrizione"
+                          name="descrizione"
+                          rows="4">{{ reggimento.descrizione or '' if reggimento else '' }}</textarea>
+            </div>
+
+            <div class="admin-form-group full-width">
+                <label for="storia">Storia del reparto</label>
+                <textarea id="storia"
+                          name="storia"
+                          rows="6">{{ reggimento.storia or '' if reggimento else '' }}</textarea>
+            </div>
+        </div>
+    </section>
+
+    <!-- POSIZIONE GEOGRAFICA -->
+    <section class="admin-form-card">
+        <h2>Posizione sulla mappa</h2>
+
+        <div class="admin-form-grid">
+            <div class="admin-form-group">
+                <label for="latitudine">Latitudine</label>
+                <input type="text"
+                       id="latitudine"
+                       name="latitudine"
+                       value="{{ reggimento.latitudine if reggimento and reggimento.latitudine is not none else '' }}"
+                       placeholder="Es. 41.9028">
+            </div>
+
+            <div class="admin-form-group">
+                <label for="longitudine">Longitudine</label>
+                <input type="text"
+                       id="longitudine"
+                       name="longitudine"
+                       value="{{ reggimento.longitudine if reggimento and reggimento.longitudine is not none else '' }}"
+                       placeholder="Es. 12.4964">
+            </div>
+        </div>
+    </section>
+
+    <!-- SIMBOLO -->
+    <section class="admin-form-card">
+        <h2>Simbolo del reggimento</h2>
+
+        <div class="admin-symbol-preview">
+            {% if reggimento and reggimento.simbolo %}
+                <img id="symbol-preview"
+                     src="{{ reggimento.simbolo | media_url }}"
+                     alt="Simbolo attuale">
+            {% else %}
+                <img id="symbol-preview" alt="Anteprima simbolo" hidden>
+                <span id="symbol-placeholder">🏛️</span>
+            {% endif %}
+        </div>
+
+        <div class="admin-form-group">
+            <label for="simbolo_file">Carica un nuovo simbolo</label>
+            <input type="file"
+                   id="simbolo_file"
+                   name="simbolo_file"
+                   accept=".png,.jpg,.jpeg,.webp">
+            <small>
+                Formati consentiti: PNG, JPG, JPEG e WEBP. Dimensione massima: 5 MB.
+            </small>
+        </div>
+
+        {% if reggimento and reggimento.simbolo %}
+        <label class="admin-checkbox">
+            <input type="checkbox" name="rimuovi_simbolo">
+            Rimuovi il simbolo attuale
+        </label>
+        {% endif %}
+    </section>
+
+    <!-- AZIONI -->
+    <div class="admin-form-actions">
+        <a href="{{ url_for('admin.reggimenti') }}" class="admin-cancel-button">
+            Annulla
+        </a>
+        <button type="submit" class="admin-save-button">
+            {{ 'Salva modifiche' if reggimento else 'Salva reggimento' }}
+        </button>
+    </div>
+</form>
+{% endblock %}
+
+{% block admin_scripts %}
+<script src="{{ url_for('static', filename='js/admin_panel.js') }}"></script>
+{% endblock %}

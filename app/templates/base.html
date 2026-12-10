@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MPP{% endblock %}</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/base_style.css') }}">
+    {% block head %}
+    {% endblock %}
+</head>
+
+<body>
+<div class="{% block page_container_class %}{% endblock %}">
+    {# HEADER CONDIVISO #}
+    {% block header %}
+    <header class="main-header">
+        <div class="header-top">
+            <h1>
+                {% block header_title %}
+                {% endblock %}
+            </h1>
+            <div class="header-actions">
+                {% block header_action %}
+                <a href="{{ url_for('auth.logout') }}"
+                   class="header-button"
+                   id="logout-button">
+                    Esci
+                </a>
+                {% endblock %}
+            </div>
+        </div>
+        {% block header_subtitle %}
+        <h3>LinkedIn dell'Esercito Italiano</h3>
+        {% endblock %}
+    </header>
+    {% endblock %}
+    {# CONTENUTO DELLA PAGINA #}
+    {% block content %}
+    {% endblock %}
+    {# FOOTER CONDIVISO #}
+    {% block footer %}
+    <footer class="dashboard-footer">
+        {% if utenti_attivi is defined %}
+        <div class="footer-users">
+            <span>Militari registrati e attivi:</span>
+            <strong>{{ utenti_attivi }}</strong>
+        </div>
+        {% endif %}
+        <div class="footer-copyright">
+            MPP - Military Professional Profile
+        </div>
+    </footer>
+    {% endblock %}
+</div>
+{% if current_user.is_authenticated %}
+<script
+        src="{{ url_for('static', filename='js/base_session.js') }}"
+        defer>
+</script>
+{# Popup conferma logout #}
+<div id="logout-popup" class="popup-overlay" hidden>
+    <div class="popup">
+        <h3>Conferma logout</h3>
+
+        <p>Sei sicuro di voler effettuare il logout?</p>
+
+        <div class="logout-popup-buttons">
+            <button type="button" id="cancel-logout">
+                Annulla
+            </button>
+
+            <button type="button" id="confirm-logout">
+                Conferma
+            </button>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

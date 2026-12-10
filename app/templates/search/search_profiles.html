@@ -1,0 +1,313 @@
+{% extends "base.html" %}
+
+{% block title %}
+Cerca carriere - MPP
+{% endblock %}
+
+{% block page_container_class %}
+page-container
+{% endblock %}
+
+{% block head %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/main_dashboard.css') }}">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/search_profiles.css') }}">
+{% endblock %}
+
+{% block header_title %}
+MPP - Cerca carriere
+{% endblock %}
+
+{% block header_action %}
+<a href="{{ url_for('main.dashboard') }}" class="header-button">
+    ← Torna alla dashboard
+</a>
+{{ super() }}
+{% endblock %}
+
+{% block content %}
+<main class="page-content">
+
+<div class="search-page"
+     id="searchPage"
+     data-api-url="{{ api_search_url }}"
+     data-current-page="{{ profili.page }}"
+     data-total-pages="{{ profili.pages }}">
+    <!-- INTRODUZIONE -->
+    <section class="search-intro">
+        <p>
+            Cerca un militare per nome o cognome oppure utilizza
+            i filtri per grado e reggimento attuali.
+        </p>
+    </section>
+    <!-- GRIGLIA PRINCIPALE: FORM (BARRA + FILTRI) E RISULTATI SEPARATI -->
+    <div class="search-layout">
+
+        <form id="searchForm" class="search-form">
+
+            <!-- RICERCA PER NOME -->
+            <section class="search-bar-section">
+
+                <div class="search-main-field">
+
+                    <label for="nome">Nome e cognome</label>
+
+                    <div class="search-input-row">
+
+                        <div class="search-input-wrapper">
+
+                            <input
+                                    type="text"
+                                    id="nome"
+                                    name="nome"
+                                    placeholder="Es. Mario Rossi"
+                                    autocomplete="off"
+                            >
+
+                            <button
+                                    type="button"
+                                    id="clearSearch"
+                                    class="clear-search-button"
+                                    aria-label="Cancella ricerca"
+                                    title="Cancella ricerca"
+                                    hidden
+                            >
+                                &times;
+                            </button>
+
+                        </div>
+
+                        <button type="submit" class="search-button">
+                            Cerca
+                        </button>
+
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- FILTRI LATERALI -->
+            <aside class="search-filters">
+
+                <div class="filters-heading">
+                    <h3>Filtri</h3>
+
+                    <a href="{{ url_for('main.search.cerca_profili') }}"
+                       id="resetSearch">
+                        Azzera
+                    </a>
+                </div>
+
+                <!-- GENERAZIONE DINAMICA DEI FILTRI -->
+                {% for parametro, configurazione in filtri_configurazione.items() %}
+
+                <div class="filter-field">
+
+                    <button
+                            type="button"
+                            class="filter-toggle"
+                            aria-expanded="false"
+                            aria-controls="filter-body-{{ parametro }}"
+                    >
+                        <span>{{ configurazione.label }}</span>
+                        <svg class="filter-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6"/>
+                        </svg>
+                    </button>
+
+                    <div class="filter-field-body" id="filter-body-{{ parametro }}" hidden>
+                        <div class="filter-options" id="options-{{ parametro }}">
+                            {% for opzione in opzioni_filtri[parametro] %}
+                            <label class="filter-option">
+                                <input
+                                        type="checkbox"
+                                        name="{{ parametro }}"
+                                        value="{{ opzione.id }}"
+                                >
+                                <span>{{ opzione.nome }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </aside>
+
+        </form>
+
+            <!-- RISULTATI -->
+            <section class="search-results">
+
+                <div class="results-heading">
+
+                    <div>
+
+                        <h3>Carriere disponibili</h3>
+
+                        <p id="resultsCount" aria-live="polite">
+
+                            {% if profili.total %}
+                            {{ (profili.page - 1) * profili.per_page + 1 }}–{{ [profili.page * profili.per_page,
+                            profili.total]|min }} di {{ profili.total }} risultati
+                            {% else %}
+                            0 risultati
+                            {% endif %}
+
+                        </p>
+
+                    </div>
+
+                </div>
+                <!-- CARICAMENTO -->
+                <div id="searchLoading" class="search-loading" hidden>
+                    In caricamento...
+                </div>
+
+                <!-- GRIGLIA PROFILI -->
+                <div class="profiles-grid" id="profilesGrid">
+
+                    {% for profile in profili.items %}
+
+                    <article class="profile-card">
+
+                        <div class="profile-card-main">
+
+                            <!-- FOTO -->
+                            <div class="profile-avatar">
+
+                                {% if profile.foto %}
+
+                                <img
+                                        src="{{ profile.foto | media_url }}"
+                                        alt="Foto di {{ profile.nome }} {{ profile.cognome }}"
+                                        loading="lazy"
+                                >
+
+                                {% else %}
+
+                                <span>
+                                    {{ profile.nome[0] if profile.nome else '?' }}{{ profile.cognome[0] if profile.cognome else '?' }}
+                                </span>
+
+                                {% endif %}
+
+                            </div>
+
+                            <!-- IDENTITÀ -->
+                            <div class="profile-identity">
+
+                                <h4>
+                                    {{ profile.nome }} {{ profile.cognome }}
+                                </h4>
+
+                                <p class="profile-rank">
+
+                                    {% if profile.rank %}
+                                    {{ profile.rank.nome }}
+                                    {% else %}
+                                    Grado non specificato
+                                    {% endif %}
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- REGGIMENTO -->
+                        <div class="profile-regiment">
+
+                            <span>Reggimento attuale</span>
+
+                            <strong>
+
+                                {% if profile.regiment %}
+                                {{ profile.regiment.nome }}
+                                {% else %}
+                                Non specificato
+                                {% endif %}
+
+                            </strong>
+
+                        </div>
+
+                        <!-- LINK CARRIERA -->
+                        <a
+                                href="{{ url_for('main.career.profile_career', profile_id=profile.id, origine='ricerca') }}"
+                                class="profile-card-link"
+                        >
+                            Visualizza carriera
+                            <span>→</span>
+                        </a>
+
+                    </article>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- NESSUN RISULTATO -->
+                <div class="no-results"
+                     id="noResults"
+                     {% if profili.total> 0 %}hidden{% endif %}>
+
+                    <h4>Nessuna carriera trovata</h4>
+
+                    <p>
+                        Non ci sono profili che corrispondono ai criteri
+                        di ricerca selezionati.
+                    </p>
+
+                    <button type="button" id="resetNoResults">
+                        Rimuovi tutti i filtri
+                    </button>
+
+                </div>
+
+                <!-- PAGINAZIONE -->
+                <div class="pagination"
+                     id="pagination"
+                     {% if profili.total == 0 %}hidden{% endif %}>
+
+                    <button
+                            type="button"
+                            id="prevPage"
+                            class="filter-button"
+                            {% if not profili.has_prev %}disabled{% endif %}
+                    >
+                        ← Precedente
+                    </button>
+
+                    <span id="pageInfo">
+                        Pagina {{ profili.page }} di {{ profili.pages }}
+                    </span>
+
+                    <button
+                            type="button"
+                            id="nextPage"
+                            class="filter-button"
+                            {% if not profili.has_next %}disabled{% endif %}
+                    >
+                        Successiva →
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+</div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script
+        src="{{ url_for('static', filename='js/search_profiles.js') }}"
+        defer>
+</script>
+{% endblock %}
+

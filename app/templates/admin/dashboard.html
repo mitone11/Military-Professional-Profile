@@ -1,0 +1,34 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Pannello amministrativo - MPP{% endblock %}
+{% block header_title %}MPP - Pannello amministrativo{% endblock %}
+
+{% block admin_back_button %}
+<a href="{{ url_for('main.dashboard') }}" class="header-button">
+    ← Dashboard principale
+</a>
+{% endblock %}
+
+{% block admin_content %}
+    <section class="admin-kpi-grid">
+        {% for kpi in kpi_cards %}
+        <div class="admin-kpi-card {{ kpi.cls }}">
+            <span class="admin-kpi-label">{{ kpi.label }}</span>
+            <span class="admin-kpi-value">{{ kpi.value }}</span>
+            <span class="admin-kpi-sub">{{ kpi.sub }}</span>
+        </div>
+        {% endfor %}
+    </section>
+
+    <section>
+        <div class="dashboard-container">
+            {% for card in sezioni_dashboard %}
+            <a class="dashboard-card" href="{{ card.url }}">
+                <div class="card-icon">{{ card.icon }}</div>
+                <h3>{{ card.title }}</h3>
+                <p>{{ card.desc }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

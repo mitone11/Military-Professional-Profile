@@ -1,0 +1,87 @@
+{% extends "career/career.html" %}
+
+{% block title %}Le tue segnalazioni - MPP{% endblock %}
+
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/career_richieste.css') }}">
+{% endblock %}
+
+{% block career_heading %}Le tue segnalazioni{% endblock %}
+
+{% block career_sections %}
+<div class="richieste-container">
+    {% for titolo_gruppo, lista, messaggio_vuoto in [
+        ("In attesa di valutazione", in_attesa, "Nessuna segnalazione in attesa."),
+        ("Confermate", confermate, "Nessuna segnalazione confermata."),
+        ("Rifiutate", rifiutate, "Nessuna segnalazione rifiutata.")
+    ] %}
+    <section class="richieste-group">
+        <h2>{{ titolo_gruppo }} ({{ lista|length }})</h2>
+
+        {% if lista %}
+            <div class="richieste-status-list">
+                {% for r in lista %}
+                    <article class="richiesta-card">
+                        <div class="richiesta-card-header">
+                            <div class="richiesta-readonly-title">
+                                <span class="richiesta-kind-badge">#{{ r.id }} · {{ r.sezione }}</span>
+                                <h3>{{ r.tipo_label }}</h3>
+                            </div>
+                            <span class="richiesta-status richiesta-status-{{ r.status }}">{{ r.status_label }}</span>
+                        </div>
+
+                        <div class="richiesta-meta">
+                            <span>Inviata il {{ r.created_at_str }}</span>
+                            {% if r.reviewed_at_str %}
+                                <span>Valutata il {{ r.reviewed_at_str }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="richiesta-details">
+                            {% if r.dato_interessato %}
+                            <div class="richiesta-field richiesta-field-full">
+                                <span class="richiesta-label">Dato interessato</span>
+                                <span class="richiesta-value">{{ r.dato_interessato }}</span>
+                            </div>
+                            {% endif %}
+                            <div class="richiesta-field richiesta-field-full">
+                                <span class="richiesta-label">Descrizione</span>
+                                <span class="richiesta-value">{{ r.descrizione }}</span>
+                            </div>
+                        </div>
+
+                        {% if r.allegati %}
+                            <div class="richiesta-attachments">
+                                <span class="richiesta-label">Allegati</span>
+                                <ul class="richiesta-attachment-list">
+                                    {% for a in r.allegati %}
+                                        <li>
+                                            {{ a.nome_originale }}
+                                            <span class="richiesta-attachment-actions">
+                                                <a href="{{ url_for('main.career.scarica_allegato', attachment_id=a.id) }}" target="_blank" rel="noopener">
+                                                    Apri
+                                                </a>
+                                            </span>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        {% endif %}
+
+                        {% if r.admin_notes %}
+                            <div class="richiesta-admin-response">
+                                <span class="richiesta-label">Note amministratore</span>
+                                <span class="richiesta-value">{{ r.admin_notes }}</span>
+                            </div>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>{{ messaggio_vuoto }}</p>
+        {% endif %}
+    </section>
+    {% endfor %}
+</div>
+{% endblock %}

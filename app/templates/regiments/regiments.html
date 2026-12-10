@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}
+Mappa Reggimenti - MPP
+{% endblock %}
+
+{% block page_container_class %}
+page-container
+{% endblock %}
+
+{% block head %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/main_dashboard.css') }}">
+<!-- CSS di Leaflet -->
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/regiments.css') }}">
+{% endblock %}
+
+{% block header_title %}
+MPP - Mappa Reggimenti
+{% endblock %}
+
+{% block header_action %}
+<a href="{{ url_for('main.dashboard') }}" class="header-button">
+    ← Torna alla dashboard
+</a>
+{{ super() }}
+{% endblock %}
+
+{% block content %}
+<main class="page-content">
+    <h1>Mappa dei reggimenti dell'Esercito Italiano</h1>
+
+    <div class="regiments-layout">
+
+        <aside class="regiments-sidebar">
+
+            <h2>Ricerca reggimenti</h2>
+
+            <input
+                type="text"
+                id="search-regiments"
+                placeholder="Cerca per nome o città..."
+            >
+
+            <div id="regiments-results"></div>
+
+            <p id="regiments-count" class="regiments-count"></p>
+
+        </aside>
+
+        <div id="map" data-api-url="{{ api_regiments_url }}"></div>
+
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<!-- JavaScript di Leaflet -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- Il nostro JavaScript -->
+<script src="{{ url_for('static', filename='js/regiments.js') }}" defer></script>
+{% endblock %}

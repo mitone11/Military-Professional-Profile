@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}
+Guida {{ specifiche.titolo }} - MPP
+{% endblock %}
+
+{% block page_container_class %}
+page-container
+{% endblock %}
+
+{% block head %}
+{{ super() }}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/uniform_category.css') }}">
+{% endblock %}
+
+{% block header_title %}
+MPP - Guida {{ specifiche.titolo }}
+{% endblock %}
+
+{% block header_subtitle %}
+{% endblock %}
+
+{% block header_action %}
+<a href="{{ url_for('main.uniforms.uniformi_approfondisci') }}" class="header-button">
+    ← Torna indietro
+</a>
+{{ super() }}
+{% endblock %}
+
+{% block content %}
+<main class="page-content">
+    {% for categoria, oggetti in specifiche.dati.items() %}
+    {% if oggetti %}
+    <section class="category-section">
+        <h2>{{ categoria or 'Categoria non specificata' }}</h2>
+
+        <div class="category-grid">
+            {% for oggetto in oggetti %}
+            <article class="category-card">
+                {% if oggetto.immagine %}
+                <div class="category-image">
+                    <img
+                        src="{{ oggetto.immagine | media_url }}"
+                        alt="{{ oggetto.nome }}"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                </div>
+                {% endif %}
+
+                <h3>{{ oggetto.nome }}</h3>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+    {% endfor %}
+</main>
+{% endblock %}

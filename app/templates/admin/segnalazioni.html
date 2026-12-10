@@ -1,0 +1,148 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Segnalazioni Carriera | Admin{% endblock %}
+{% block header_title %}Segnalazioni Carriera{% endblock %}
+
+{% block admin_content %}
+    <h1 class="admin-regiments-title">Segnalazioni Carriera</h1>
+    <p class="admin-regiments-description">
+        Esamina le segnalazioni degli utenti, aggiungi eventuali voci mancanti direttamente da qui o apri il profilo completo.
+    </p>
+
+    <section class="admin-kpi-grid">
+        {% for label, value, sub, cls in [
+            ('In attesa', kpi.in_attesa, 'Da verificare', ''),
+            ('Confermate', kpi.confermate, 'Richieste accolte', 'kpi-success'),
+            ('Rifiutate', kpi.rifiutate, 'Richieste respinte', '')
+        ] %}
+        <div class="admin-kpi-card {{ cls }}">
+            <span class="admin-kpi-label">{{ label }}</span>
+            <span class="admin-kpi-value">{{ value }}</span>
+            <span class="admin-kpi-sub">{{ sub }}</span>
+        </div>
+        {% endfor %}
+    </section>
+
+    <nav class="admin-tabs" aria-label="Filtro stato segnalazioni">
+        {% for val, label in [
+            ('in_attesa', 'In attesa (' ~ kpi.in_attesa ~ ')'),
+            ('confermato', 'Confermate (' ~ kpi.confermate ~ ')'),
+            ('rifiutato', 'Rifiutate (' ~ kpi.rifiutate ~ ')'),
+            ('all', 'Tutte (' ~ (kpi.in_attesa + kpi.confermate + kpi.rifiutate) ~ ')')
+        ] %}
+        <a class="admin-tab {% if stato_filtro == val %}admin-tab-active{% endif %}"
+           href="{{ url_for('admin.segnalazioni', stato=val) }}">
+            {{ label }}
+        </a>
+        {% endfor %}
+    </nav>
+
+    {% if segnalazioni %}
+    <div class="admin-requests-list">
+        {% for s in segnalazioni %}
+        <article class="admin-request-card">
+            <div class="admin-request-header">
+                <div>
+                    <span class="admin-badge">#{{ s.id }} · {{ s.sezione }} · {{ s.tipo_label }}</span>
+                    <h3>{{ s.richiedente.grado }} {{ s.richiedente.nome_completo }}</h3>
+                    <p class="admin-request-meta">
+                        {{ s.richiedente.reggimento }} · {{ s.richiedente.email }} · Inviata il {{ s.inviata_il }}
+                    </p>
+                </div>
+
+                <div>
+                    <span class="admin-badge">{{ s.status_label }}</span>
+                </div>
+            </div>
+
+            <div class="admin-request-body">
+                {% if s.dato_interessato %}
+                <p><strong>Dato interessato:</strong> {{ s.dato_interessato }}</p>
+                {% endif %}
+                <p><strong>Segnalazione:</strong> {{ s.descrizione }}</p>
+
+                {% if s.allegati %}
+                <p>
+                    <strong>Allegati:</strong>
+                    {% for a in s.allegati %}
+                        <a href="{{ url_for('main.career.scarica_allegato', attachment_id=a.id) }}" target="_blank" rel="noopener">
+                            {{ a.nome_originale }} (Apri)
+                        </a>{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </p>
+                {% endif %}
+
+                {% if s.admin_notes %}
+                <p><strong>Note admin:</strong> {{ s.admin_notes }}</p>
+                {% endif %}
+            </div>
+
+            <div class="admin-request-actions">
+                {% if s.richiedente.user_id %}
+                <a class="admin-btn-secondary"
+                   href="{{ url_for('admin.gestisci_iscrizione', user_id=s.richiedente.user_id) }}">
+                    Apri profilo militare
+                </a>
+                {% endif %}
+
+                {% if s.status == "in_attesa" %}
+                    {% if s.richiedente.user_id %}
+                    {% if s.tipo == "correzione" and s.target_id and s.target_dati %}
+                    <button type="button"
+                            class="admin-btn-primary"
+                            data-add-career="{{ s.sezione }}"
+                            data-edit-id="{{ s.target_id }}"
+                            data-prefill='{{ s.target_dati | tojson }}'
+                            data-target-container="career-box-{{ s.id }}"
+                            data-career-api-url="{{ url_for('admin.api_aggiungi_carriera', user_id=s.richiedente.user_id) }}"
+                            data-feedback-box="career-feedback-{{ s.id }}">
+                        ✏️ Modifica in {{ s.sezione }}
+                    </button>
+                    {% else %}
+                    <button type="button"
+                            class="admin-btn-primary"
+                            data-add-career="{{ s.sezione }}"
+                            data-target-container="career-box-{{ s.id }}"
+                            data-career-api-url="{{ url_for('admin.api_aggiungi_carriera', user_id=s.richiedente.user_id) }}"
+                            data-feedback-box="career-feedback-{{ s.id }}">
+                        + Aggiungi in {{ s.sezione }}
+                    </button>
+                    {% endif %}
+                    {% endif %}
+
+                    <form method="POST"
+                          action="{{ url_for('admin.valuta_segnalazione', report_id=s.id) }}"
+                          class="admin-inline-review-form">
+                        <input type="text"
+                               name="admin_notes"
+                               placeholder="Note per l'utente (obbligatorie se rifiuti)..."
+                               class="admin-notes-input">
+                        <button type="submit" name="decision" value="approve" class="admin-btn-approve">
+                            Conferma
+                        </button>
+                        <button type="submit" name="decision" value="reject" class="admin-btn-reject">
+                            Rifiuta
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+
+            {% if s.status == "in_attesa" and s.richiedente.user_id %}
+            <div id="career-feedback-{{ s.id }}" class="admin-career-feedback" hidden></div>
+            <div id="career-box-{{ s.id }}" class="admin-career-items"></div>
+            {% endif %}
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="admin-empty-state">
+        <p>Nessuna segnalazione presente in questa vista.</p>
+    </div>
+    {% endif %}
+
+{% include "admin/_career_templates.html" %}
+{% endblock %}
+
+{% block admin_scripts %}
+<script src="{{ url_for('static', filename='js/admin_panel.js') }}"></script>
+{% endblock %}

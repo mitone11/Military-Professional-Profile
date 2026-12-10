@@ -1,0 +1,101 @@
+{% extends "career/career.html" %}
+
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/career_personal.css') }}">
+{% endblock %}
+
+{% block career_actions %}
+    <a class="career-back-button" href="{{ url_for('main.career.richieste') }}">
+        Rivedi le tue richieste
+    </a>
+{% endblock %}
+
+{% block career_modals %}
+<div id="report-modal" class="career-modal" aria-hidden="true">
+    <div class="career-modal-content" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+        <div class="career-modal-header">
+            <div>
+                <h2 id="report-modal-title">Segnala errore o dato mancante</h2>
+                <p class="career-modal-subtitle">
+                    Sezione: <strong id="report-sezione-label"></strong>
+                </p>
+            </div>
+            <button type="button" class="career-modal-close" data-modal="report-modal" aria-label="Chiudi">×</button>
+        </div>
+
+        <form
+            id="report-form"
+            class="career-modal-body"
+            method="POST"
+            action="{{ url_for('main.career.segnala') }}"
+            enctype="multipart/form-data"
+            data-max-files="{{ max_allegati }}"
+            data-allowed-extensions="{{ config['CAREER_ALLOWED_EXTENSIONS']|join(',') }}"
+            data-max-file-size="{{ config['CAREER_MAX_FILE_SIZE'] }}"
+            data-voci-url="{{ url_for('main.career.api_voci_sezione') }}"
+        >
+            <input type="hidden" id="report-sezione" name="sezione" value="">
+
+            <div class="suggestion-item">
+                <label for="report-tipo">Tipo di segnalazione</label>
+                <select id="report-tipo" name="tipo" required>
+                    <option value="">Seleziona...</option>
+                    {% for key, label in tipi_segnalazione.items() %}
+                        <option value="{{ key }}">{{ label }}</option>
+                    {% endfor %}
+                </select>
+
+                <div id="report-dato-group" hidden>
+                    <label for="report-dato">Dato da correggere</label>
+                    <select id="report-dato" name="dato_interessato">
+                        <option value="">Seleziona il dato...</option>
+                    </select>
+                </div>
+
+                <label for="report-descrizione">Descrizione</label>
+                <textarea
+                    id="report-descrizione"
+                    name="descrizione"
+                    rows="5"
+                    required
+                    maxlength="1000"
+                    placeholder="Descrivi cosa va corretto o aggiunto..."
+                ></textarea>
+
+                <label for="report-attachments">Allegati (opzionale)</label>
+                <input
+                    id="report-attachments"
+                    type="file"
+                    name="attachments"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    multiple
+                >
+                <small class="career-form-help">
+                    Massimo {{ max_allegati }} file (PDF, JPG, JPEG, PNG · max {{ config['CAREER_MAX_FILE_SIZE'] // (1024 * 1024) }} MB ciascuno).
+                </small>
+                <div id="report-file-list" class="aggiunta-file-list" hidden></div>
+                <div id="report-file-error" class="career-file-error" hidden></div>
+            </div>
+
+            <div class="career-form-actions">
+                <button type="submit" class="suggestion-submit-button">Invia segnalazione</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block career_section_extra %}
+<div class="career-section-report-action">
+    <button type="button"
+            class="career-back-button career-report-button"
+            data-sezione="{{ titolo }}">
+        Segnala errore o dato mancante
+    </button>
+</div>
+{% endblock %}
+
+{% block career_personal_scripts %}
+    <script src="{{ url_for('static', filename='js/career_personal.js') }}"></script>
+{% endblock %}

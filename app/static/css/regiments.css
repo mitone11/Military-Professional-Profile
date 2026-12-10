@@ -1,0 +1,115 @@
+
+/* Layout principale */
+.regiments-layout {
+    display: flex;
+    width: 100%;
+    height: 650px;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Barra laterale */
+.regiments-sidebar {
+    width: 320px;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--border-color, #ddd);
+    border-radius: 12px;
+    padding: 18px;
+    overflow: hidden;
+}
+
+.regiments-sidebar h2 {
+    font-size: 20px;
+    margin: 0 0 15px;
+}
+
+/* Campo di ricerca */
+#search-regiments {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+#search-regiments:focus {
+    border-color: #5579a5;
+}
+
+/* Risultati */
+#regiments-results {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.regiments-count {
+    margin: 10px 0 0;
+    padding-top: 8px;
+    border-top: 1px solid #eee;
+    font-size: 12px;
+    color: #667085;
+}
+
+.regiment-result {
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    transition: background 0.2s;
+}
+
+.regiment-result:hover {
+    background: #f0f3f7;
+}
+
+.regiment-result strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.regiment-result span {
+    font-size: 12px;
+    color: #777;
+}
+
+.no-results {
+    text-align: center;
+    color: #888;
+    padding: 20px 10px;
+    font-size: 14px;
+}
+
+/* Mappa */
+#map {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border-radius: 12px;
+    z-index: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .regiments-layout {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .regiments-sidebar {
+        width: auto;
+        min-width: 0;
+        height: 280px;
+    }
+
+    #map {
+        height: 500px;
+        flex: none;
+    }
+}

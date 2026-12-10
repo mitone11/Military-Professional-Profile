@@ -1,0 +1,191 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Gestisci profilo iscrizione - MPP{% endblock %}
+{% block header_title %}MPP - Popolamento profilo e approvazione{% endblock %}
+
+{% block admin_back_button %}
+<a href="{{ url_for('admin.iscrizioni') }}" class="header-button">
+    ← Torna alle iscrizioni
+</a>
+{% endblock %}
+
+{% block admin_content %}
+    <h1 class="admin-regiments-title">
+        {% if utente.account_status == 'pending' %}
+            Approva iscrizione: {{ utente.email }}
+        {% else %}
+            Profilo utente: {{ utente.email }}
+        {% endif %}
+    </h1>
+
+    <p class="admin-regiments-description">
+        Compila i dati anagrafici, carica un'eventuale foto profilo e gestisci le voci di carriera.
+    </p>
+
+    <!-- 1. FORM ANAGRAFICA, FOTO E ATTIVAZIONE ACCOUNT -->
+    <form method="POST"
+          action="{{ url_for('admin.gestisci_iscrizione', user_id=utente.id) }}"
+          enctype="multipart/form-data"
+          class="admin-regiment-form"
+          id="admin-profile-form">
+
+        <section class="admin-form-card">
+            <h2>Dati anagrafici e di servizio</h2>
+
+            <div class="admin-form-grid">
+                <div class="admin-form-group">
+                    <label for="nome">Nome *</label>
+                    <input type="text"
+                           id="nome"
+                           name="nome"
+                           maxlength="80"
+                           value="{{ profile.nome if profile and profile.nome else '' }}"
+                           required>
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="cognome">Cognome *</label>
+                    <input type="text"
+                           id="cognome"
+                           name="cognome"
+                           maxlength="80"
+                           value="{{ profile.cognome if profile and profile.cognome else '' }}"
+                           required>
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="data_nascita">Data di nascita</label>
+                    <input type="date"
+                           id="data_nascita"
+                           name="data_nascita"
+                           max="{{ today }}"
+                           value="{{ profile.data_nascita.isoformat() if profile and profile.data_nascita else '' }}">
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="rank_id">Grado</label>
+                    <select id="rank_id" name="rank_id">
+                        <option value="">Seleziona grado</option>
+                        {% for grado in gradi %}
+                        <option value="{{ grado.id }}"
+                                {% if profile and profile.rank_id == grado.id %}selected{% endif %}>
+                            {{ grado.nome }} ({{ grado.categoria }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="admin-form-group full-width">
+                    <label for="regiment_id">Reggimento di appartenenza</label>
+                    <select id="regiment_id" name="regiment_id">
+                        <option value="">Seleziona reggimento</option>
+                        {% for reg in reggimenti %}
+                        <option value="{{ reg.id }}"
+                                {% if profile and profile.regiment_id == reg.id %}selected{% endif %}>
+                            {{ reg.nome }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="admin-form-group full-width">
+                    <label for="foto_file">Foto profilo (PNG, JPG, WEBP · max 5 MB)</label>
+                    <input type="file"
+                           id="foto_file"
+                           name="foto_file"
+                           accept=".png,.jpg,.jpeg,.webp">
+
+                    {% if profile and profile.foto %}
+                    <div class="admin-photo-preview">
+                        <img src="{{ profile.foto | media_url }}" alt="Foto profilo attuale">
+                        <label class="admin-checkbox">
+                            <input type="checkbox" name="rimuovi_foto">
+                            Rimuovi foto attuale
+                        </label>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="admin-form-actions">
+                <a href="{{ url_for('admin.iscrizioni') }}" class="admin-cancel-button">
+                    Annulla
+                </a>
+
+                {% if utente.account_status != 'rejected' %}
+                <button type="submit"
+                        formaction="{{ url_for('admin.rifiuta_iscrizione', user_id=utente.id) }}"
+                        formmethod="POST"
+                        formnovalidate
+                        class="admin-btn-reject admin-btn-lg">
+                    {{ 'Rifiuta iscrizione' if utente.account_status == 'pending' else 'Elimina account' }}
+                </button>
+                {% endif %}
+
+                {% if utente.account_status == 'active' %}
+                <button type="submit"
+                        name="action"
+                        value="save"
+                        class="admin-save-button">
+                    Salva aggiornamenti profilo
+                </button>
+                {% else %}
+                <button type="submit"
+                        name="action"
+                        value="approve"
+                        class="admin-btn-approve admin-btn-lg">
+                    Approva iscrizione e attiva account
+                </button>
+                {% endif %}
+            </div>
+        </section>
+    </form>
+
+    <!-- 2. CARRIERA GIÀ REGISTRATA -->
+    <section class="admin-form-card">
+        <h2>Voci di carriera registrate</h2>
+        <div class="admin-request-details">
+            {% for sez, voci in carriera_esistente.items() %}
+            <div class="admin-detail-item" data-section-list="{{ sez }}">
+                <span class="admin-detail-label">{{ sez }} (<span data-section-count>{{ voci|length }}</span>)</span>
+                {% if voci %}
+                    {% for v in voci %}
+                    <span class="admin-detail-value">• {{ v }}</span>
+                    {% endfor %}
+                {% else %}
+                    <span class="admin-detail-value admin-muted-text" data-empty-msg>Nessuna voce</span>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 3. AGGIUNTA SINGOLA ISTANZA DI CARRIERA VIA API -->
+    <section class="admin-form-card"
+             id="admin-career-builder"
+             data-career-api-url="{{ url_for('admin.api_aggiungi_carriera', user_id=utente.id) }}">
+        <h2>Aggiungi voce di carriera (facoltativo)</h2>
+
+        <div class="admin-career-toolbar">
+            {% for sezione_btn, etichetta_btn in [
+                ('Incarichi', '+ Aggiungi incarico'),
+                ('Corsi', '+ Aggiungi corso'),
+                ('Brevetti e qualifiche', '+ Aggiungi brevetto / qualifica'),
+                ('Onorificenze', '+ Aggiungi onorificenza')
+            ] %}
+            <button type="button" class="admin-btn-secondary" data-add-career="{{ sezione_btn }}">
+                {{ etichetta_btn }}
+            </button>
+            {% endfor %}
+        </div>
+
+        <div id="admin-career-global-feedback" class="admin-career-feedback" hidden></div>
+        <div id="admin-career-items" class="admin-career-items"></div>
+    </section>
+
+{% include "admin/_career_templates.html" %}
+{% endblock %}
+
+{% block admin_scripts %}
+<script src="{{ url_for('static', filename='js/admin_panel.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Segnalazione inviata - MPP{% endblock %}
+{% block header_title %}Segnalazione inviata{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/career_summary.css') }}">
+{% endblock %}
+
+{% block header_action %}
+    <a class="header-button" href="{{ url_for('main.dashboard') }}">← Torna alla dashboard</a>
+    {{ super() }}
+{% endblock %}
+
+{% block content %}
+<main class="summary-container">
+    <div class="summary-card confirmation-card">
+        <div class="confirmation-emoji">✅</div>
+        <h1>Segnalazione #{{ report_id }} registrata correttamente</h1>
+        <p class="confirmation-lead">
+            La tua segnalazione è stata inoltrata all'amministratore, che provvederà a verificarla
+            e ad aggiornare la tua carriera se necessario.
+        </p>
+        <div class="summary-actions confirmation-actions">
+            <a class="summary-button summary-button-secondary" href="{{ url_for('main.career.richieste') }}">
+                Vedi le tue segnalazioni
+            </a>
+            <a class="summary-button summary-button-neutral" href="{{ url_for('main.career.personal') }}">
+                Torna alla mia carriera
+            </a>
+        </div>
+    </div>
+</main>
+{% endblock %}

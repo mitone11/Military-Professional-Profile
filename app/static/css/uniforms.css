@@ -1,0 +1,676 @@
+/* ==========================================
+   PAGINA CONFIGURATORE UNIFORMI
+========================================== */
+
+.page-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-content {
+    flex: 1;
+    padding-top: 110px;
+    padding-bottom: 90px;
+}
+
+.uniformi-page {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.uniformi-header {
+    margin-bottom: 1rem;
+}
+
+.header-text h1 {
+    margin: 0 0 0.25rem 0;
+}
+
+.header-text p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: var(--text-secondary, #555);
+}
+
+
+/* ==========================================
+   LAYOUT PRINCIPALE
+========================================== */
+
+.uniformi-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.8fr);
+    gap: 18px;
+    align-items: start;
+}
+
+
+/* ==========================================
+   CONTENITORE FIGURA
+========================================== */
+
+.uniforme-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 600px;
+    padding: 16px 12px 14px;
+
+    background: var(--card-bg, #fff);
+    border: 1px solid var(--border-color, #ddd);
+    border-radius: 12px;
+
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+
+/* Barra pulsanti figura / esportazione / foto profilo */
+
+.uniformi-page [hidden] {
+    display: none !important;
+}
+
+.uniforme-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    z-index: 10;
+}
+
+.change-svg {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 10;
+}
+
+.change-svg-button,
+.uniforme-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.52rem 0.92rem;
+
+    background-color: #19334d;
+    color: #fff;
+
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.84rem;
+
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.1s ease,
+        opacity 0.2s ease;
+}
+
+.uniforme-action-button {
+    background-color: #354c61;
+}
+
+.uniforme-action-button--accent {
+    background-color: #8c723c;
+}
+
+.change-svg-button:hover,
+.uniforme-action-button:hover {
+    background-color: #274b6b;
+}
+
+.uniforme-action-button--accent:hover {
+    background-color: #a38649;
+}
+
+.change-svg-button:active,
+.uniforme-action-button:active {
+    transform: scale(0.98);
+}
+
+.uniforme-action-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.uniforme-action-feedback {
+    width: 100%;
+    max-width: 520px;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-align: center;
+    background: #eaf4ec;
+    color: #1e5b2e;
+    border: 1px solid #b8dfbf;
+}
+
+.uniforme-action-feedback.is-error {
+    background: #fdecec;
+    color: #8b1f1f;
+    border-color: #efb8b8;
+}
+
+.uniforme-search-input {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+    padding: 9px 12px;
+    border: 1px solid var(--border-color, #ccc);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    background: var(--card-bg, #fff);
+    color: var(--text-color, #222);
+}
+
+.uniforme-search-input:focus {
+    outline: none;
+    border-color: #B49A63;
+    box-shadow: 0 0 0 2px rgba(180, 154, 99, 0.16);
+}
+
+
+/* Visualizzatore SVG */
+
+#uniforme-viewer {
+    width: 100%;
+    max-width: 620px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    margin: 0 auto;
+}
+
+#uniforme-viewer svg {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    max-height: calc(100vh - 110px);
+
+    object-fit: contain;
+}
+
+
+/* ==========================================
+   AREE INTERATTIVE
+========================================== */
+
+#uniforme-viewer .mpp-hotspot {
+    fill: #B49A63 !important;
+    fill-opacity: 0 !important;
+
+    stroke: #B49A63 !important;
+    stroke-opacity: 0 !important;
+    stroke-width: 3px !important;
+
+    stroke-linejoin: round;
+    cursor: pointer !important;
+    pointer-events: all !important;
+
+    transition:
+        fill-opacity 0.18s ease,
+        stroke-opacity 0.18s ease,
+        stroke-width 0.18s ease;
+}
+
+#uniforme-viewer .mpp-hotspot:hover,
+#uniforme-viewer .mpp-hotspot.is-hover {
+    fill-opacity: 0.30 !important;
+    stroke-opacity: 1 !important;
+    stroke-width: 5px !important;
+}
+
+#uniforme-viewer .mpp-hotspot.is-active {
+    fill-opacity: 0.34 !important;
+    stroke-opacity: 1 !important;
+    stroke-width: 5px !important;
+}
+
+#uniforme-viewer .mpp-hotspot:focus {
+    outline: none;
+}
+
+#uniforme-viewer .mpp-hotspot:focus-visible {
+    fill-opacity: 0.30 !important;
+    stroke-opacity: 1 !important;
+    stroke-width: 5px !important;
+}
+
+
+/* ==========================================
+   PANNELLO LATERALE
+========================================== */
+
+.uniformi-sidebar {
+    min-height: 350px;
+    padding: 22px;
+
+    background: var(--card-bg, #fff);
+    border: 1px solid var(--border-color, #ddd);
+    border-radius: 12px;
+
+    box-sizing: border-box;
+}
+
+.uniformi-sidebar-header {
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-color, #ddd);
+}
+
+.uniformi-sidebar-header h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.uniformi-sidebar-header p {
+    margin: 0;
+    color: var(--text-secondary, #777);
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   OPZIONI
+========================================== */
+
+.uniforme-opzioni {
+    padding-top: 20px;
+}
+
+.uniforme-placeholder {
+    padding: 25px 15px;
+    text-align: center;
+
+    color: var(--text-secondary, #777);
+    background: var(--background-secondary, #f5f5f5);
+
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   SCELTA COPRICAPI
+========================================== */
+
+.copricapi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.copricapo-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+
+    border: 1px solid var(--border-color, #ddd);
+    border-radius: 10px;
+
+    background: var(--card-bg, #fff);
+    color: var(--text-color, #222);
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.copricapo-option:hover {
+    border-color: #B49A63;
+    background: var(--background-secondary, #f5f5f5);
+}
+
+.copricapo-option.is-selected {
+    border: 2px solid #B49A63;
+    background: var(--background-secondary, #f5f5f5);
+    box-shadow: 0 0 0 2px rgba(180, 154, 99, 0.12);
+}
+
+.copricapo-option img {
+    display: block;
+    width: 100%;
+    height: 115px;
+    object-fit: contain;
+}
+
+.copricapo-option span {
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+
+/* ==========================================
+   CARICAMENTO / ERRORI
+========================================== */
+
+.uniforme-loading {
+    padding: 20px;
+    text-align: center;
+    color: var(--text-secondary, #777);
+}
+
+
+/* ==========================================
+   RESPONSIVE - TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+    .uniformi-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .uniforme-container {
+        min-height: auto;
+        padding-bottom: 15px;
+    }
+
+    #uniforme-viewer {
+        max-width: 540px;
+    }
+
+    #uniforme-viewer svg {
+        max-height: 75vh;
+    }
+}
+
+
+/* ==========================================
+   RESPONSIVE - SMARTPHONE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .uniformi-page {
+        padding: 12px;
+    }
+
+    .uniformi-container {
+        min-height: auto;
+    }
+
+    .uniforme-container {
+        padding: 50px 8px 10px;
+    }
+
+    .change-svg {
+        top: 10px;
+        left: 10px;
+    }
+
+    .change-svg-button {
+        font-size: 0.78rem;
+        padding: 0.45rem 0.75rem;
+    }
+
+    #uniforme-viewer {
+        max-width: 100%;
+    }
+
+    #uniforme-viewer svg {
+        max-height: 70vh;
+    }
+
+    .uniformi-sidebar {
+        padding: 16px;
+    }
+
+    .copricapo-option img {
+        height: 95px;
+    }
+}
+
+
+/* ==========================================
+   CATEGORIE NEL PANNELLO LATERALE
+========================================== */
+
+.uniforme-categorie {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.uniforme-categoria {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 58px;
+    padding: 14px 16px;
+    border: 1px solid var(--border-color, #ddd);
+    border-radius: 10px;
+    background: var(--card-bg, #fff);
+    color: var(--text-color, #263746);
+    font: inherit;
+    font-size: .92rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .2s ease, background .2s ease,
+                box-shadow .2s ease, transform .15s ease;
+}
+
+.uniforme-categoria::after {
+    content: "›";
+    color: #B49A63;
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.uniforme-categoria:hover,
+.uniforme-categoria:focus-visible {
+    border-color: #B49A63;
+    background: var(--background-secondary, #f7f6f2);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .07);
+    outline: none;
+    transform: translateY(-1px);
+}
+
+
+/* Pulsante per tornare all'elenco delle categorie */
+
+.uniforme-torna-categorie {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 14px;
+    padding: 8px 11px;
+    border: 0;
+    border-radius: 7px;
+    background: #19334d;
+    color: #fff;
+    font: inherit;
+    font-size: .82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.uniforme-torna-categorie:hover {
+    background: #274b6b;
+}
+
+
+/* Stile condiviso per tutti i pulsanti generati da uniforms.js */
+
+.uniforme-opzioni-grid,
+.gradi-grid,
+.copricapo-grid,
+.baveri-grid,
+.nastrini-grid,
+.cravatta-grid,
+.cordino-grid,
+.gocce-grid,
+.reggimento-grid,
+.comando-grid,
+.corsi-grid,
+.missioni-grid,
+.brevetti-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.uniforme-opzione,
+.gradi-option,
+.copricapo-option,
+.baveri-option,
+.nastrini-option,
+.cravatta-option,
+.cordino-option,
+.gocce-option,
+.reggimento-option,
+.comando-option,
+.corsi-option,
+.missioni-option,
+.brevetti-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color, #ddd);
+    border-radius: 10px;
+    background: var(--card-bg, #fff);
+    color: var(--text-color, #263746);
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s ease, background .2s ease,
+                box-shadow .2s ease, transform .15s ease;
+}
+
+.uniforme-opzione:hover,
+.gradi-option:hover,
+.copricapo-option:hover,
+.baveri-option:hover,
+.nastrini-option:hover,
+.cravatta-option:hover,
+.cordino-option:hover,
+.gocce-option:hover,
+.reggimento-option:hover,
+.comando-option:hover,
+.corsi-option:hover,
+.missioni-option:hover,
+.brevetti-option:hover {
+    border-color: #B49A63;
+    background: var(--background-secondary, #f7f6f2);
+}
+
+.uniforme-opzione.is-selected,
+.gradi-option.is-selected,
+.copricapo-option.is-selected,
+.baveri-option.is-selected,
+.nastrini-option.is-selected,
+.cravatta-option.is-selected,
+.cordino-option.is-selected,
+.gocce-option.is-selected,
+.reggimento-option.is-selected,
+.comando-option.is-selected,
+.corsi-option.is-selected,
+.missioni-option.is-selected,
+.brevetti-option.is-selected {
+    border: 2px solid #B49A63;
+    background: var(--background-secondary, #f7f6f2);
+    box-shadow: 0 0 0 2px rgba(180, 154, 99, .12);
+}
+
+.corsi-option[data-slot] {
+    position: relative;
+    padding-right: 36px;
+}
+
+.corsi-option[data-slot]::after {
+    content: attr(data-slot);
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: #8c723c;
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+}
+
+.uniforme-opzione:focus-visible,
+.gradi-option:focus-visible,
+.copricapo-option:focus-visible,
+.baveri-option:focus-visible,
+.nastrini-option:focus-visible,
+.cravatta-option:focus-visible,
+.cordino-option:focus-visible,
+.gocce-option:focus-visible,
+.reggimento-option:focus-visible,
+.comando-option:focus-visible,
+.corsi-option:focus-visible,
+.missioni-option:focus-visible,
+.brevetti-option:focus-visible {
+    outline: 2px solid #B49A63;
+    outline-offset: 2px;
+}
+
+
+@media (max-width: 600px) {
+
+    .uniforme-categorie,
+    .uniforme-opzioni-grid,
+    .gradi-grid,
+    .copricapo-grid,
+    .baveri-grid,
+    .nastrini-grid,
+    .cravatta-grid,
+    .cordino-grid,
+    .gocce-grid,
+    .reggimento-grid,
+    .comando-grid,
+    .corsi-grid,
+    .missioni-grid,
+    .brevetti-grid {
+        grid-template-columns: 1fr;
+    }
+}

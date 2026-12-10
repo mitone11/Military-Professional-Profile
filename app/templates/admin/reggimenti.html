@@ -1,0 +1,136 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Gestione reggimenti - MPP{% endblock %}
+{% block header_title %}MPP - Gestione reggimenti{% endblock %}
+
+{% block admin_content %}
+
+<h1 class="admin-regiments-title">
+    Gestione reggimenti
+</h1>
+
+<p class="admin-regiments-description">
+    Gestisci il catalogo dei reggimenti dell'Esercito Italiano.
+</p>
+
+<div class="admin-regiments-container">
+
+    <!-- INTESTAZIONE -->
+    <div class="admin-regiments-header">
+
+        <div>
+            <h2>Reggimenti presenti nel database</h2>
+            <span>Totale: {{ reggimenti|length }}</span>
+        </div>
+
+        <a href="{{ url_for('admin.nuovo_reggimento') }}"
+           class="admin-add-button">
+            + Aggiungi reggimento
+        </a>
+
+    </div>
+
+    <!-- RICERCA E FILTRI -->
+    <div class="admin-regiments-toolbar">
+
+        <div class="admin-search-wrapper">
+            <input
+                    type="search"
+                    id="admin-regiments-search"
+                    placeholder="Cerca per nome o sede..."
+                    autocomplete="off"
+            >
+        </div>
+
+    </div>
+
+    <!-- TABELLA -->
+    <div class="admin-regiments-list">
+
+        <table class="admin-table">
+
+            <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Sede</th>
+                <th>Coordinate</th>
+                <th>Azioni</th>
+            </tr>
+            </thead>
+
+            <tbody id="admin-regiments-body">
+
+            {% for reggimento in reggimenti %}
+
+            <tr
+                    class="admin-regiment-row"
+                    data-name="{{ reggimento.nome|lower }}"
+                    data-sede="{{ (reggimento.sede or '')|lower }}"
+            >
+
+                <td>{{ reggimento.nome }}</td>
+
+                <td>
+                    {{ reggimento.sede or "Non specificata" }}
+                </td>
+
+                <td>
+                    {% if reggimento.latitudine is not none
+                    and reggimento.longitudine is not none %}
+                    Presenti
+                    {% else %}
+                    Mancanti
+                    {% endif %}
+                </td>
+
+                <td>
+                    <div class="admin-inline-actions">
+                        <a href="{{ url_for('admin.modifica_reggimento',
+                             regiment_id=reggimento.id) }}"
+                           class="admin-btn-primary">
+                            Modifica
+                        </a>
+
+                        <form method="POST"
+                              action="{{ url_for('admin.elimina_reggimento_route', regiment_id=reggimento.id) }}"
+                              data-confirm-title="Elimina reggimento"
+                              data-confirm-message="Confermi di voler eliminare '{{ reggimento.nome }}'?"
+                              data-confirm-button="Elimina"
+                              data-confirm-danger="true">
+                            <button type="submit" class="admin-btn-reject">
+                                Elimina
+                            </button>
+                        </form>
+                    </div>
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            <tr id="admin-no-results" hidden>
+                <td colspan="4" class="admin-empty-cell">
+                    Nessun reggimento corrisponde alla ricerca.
+                </td>
+            </tr>
+
+            {% if not reggimenti %}
+            <tr>
+                <td colspan="4" class="admin-empty-cell">
+                    Nessun reggimento presente nel database.
+                </td>
+            </tr>
+            {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+{% endblock %}
+
+{% block admin_scripts %}
+<script src="{{ url_for('static', filename='js/admin_panel.js') }}"></script>
+{% endblock %}

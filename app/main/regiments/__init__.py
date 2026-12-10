@@ -1,0 +1,1 @@
+from app.main.regiments.routes import regiments

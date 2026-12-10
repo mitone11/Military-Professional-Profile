@@ -1,0 +1,159 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Richieste di iscrizione - MPP{% endblock %}
+{% block header_title %}MPP - Richieste di iscrizione{% endblock %}
+
+{% block admin_content %}
+<div id="iscrizioni-page"
+     data-api-url="{{ api_url }}"
+     data-stato="{{ stato_filtro }}"
+     data-current-page="{{ pagination.page }}"
+     data-total-pages="{{ pagination.pages }}">
+
+    <h1 class="admin-regiments-title">Richieste di iscrizione</h1>
+    <p class="admin-regiments-description">
+        Gestisci gli account in attesa di approvazione, attivi o rifiutati.
+    </p>
+
+    <section class="admin-kpi-grid">
+        {% for label, value, sub, cls in [
+            ('In attesa', kpi.in_attesa, 'Da completare', ''),
+            ('Account attivi', kpi.attivi, 'Profili approvati', 'kpi-success'),
+            ('Rifiutati', kpi.rifiutati, 'Richieste respinte', '')
+        ] %}
+        <div class="admin-kpi-card {{ cls }}">
+            <span class="admin-kpi-label">{{ label }}</span>
+            <span class="admin-kpi-value">{{ value }}</span>
+            <span class="admin-kpi-sub">{{ sub }}</span>
+        </div>
+        {% endfor %}
+    </section>
+
+    <nav class="admin-tabs" aria-label="Filtro stato iscrizioni">
+        {% for val, label in [
+            ('pending', 'In attesa (' ~ kpi.in_attesa ~ ')'),
+            ('active', 'Attivi (' ~ kpi.attivi ~ ')'),
+            ('rejected', 'Rifiutati (' ~ kpi.rifiutati ~ ')'),
+            ('all', 'Tutti')
+        ] %}
+        <button type="button"
+                class="admin-tab {% if stato_filtro == val %}admin-tab-active{% endif %}"
+                data-stato="{{ val }}">
+            {{ label }}
+        </button>
+        {% endfor %}
+    </nav>
+
+    <div class="admin-regiments-container">
+        <div class="admin-regiments-header">
+            <div>
+                <h2 id="iscrizioni-titolo">
+                    {% if stato_filtro == 'pending' %}Utenti in attesa di approvazione
+                    {% elif stato_filtro == 'active' %}Utenti attivi
+                    {% elif stato_filtro == 'rejected' %}Richieste rifiutate
+                    {% else %}Tutti gli utenti registrati{% endif %}
+                </h2>
+                {% set primo = 0 if pagination.total == 0 else ((pagination.page - 1) * pagination.per_page + 1) %}
+                {% set ultimo = [pagination.page * pagination.per_page, pagination.total]|min %}
+                <span id="iscrizioni-count">{{ primo }}–{{ ultimo }} di {{ pagination.total }} risultati</span>
+            </div>
+
+            <form id="iscrizioni-search-form" class="admin-search-wrapper">
+                <input type="search"
+                       id="iscrizioni-search"
+                       value="{{ ricerca }}"
+                       placeholder="Cerca per email, nome o cognome..."
+                       autocomplete="off">
+            </form>
+        </div>
+
+        <p id="iscrizioni-loading" class="admin-loading-message" hidden>
+            Caricamento utenti in corso...
+        </p>
+
+        <div class="admin-regiments-list">
+            <table class="admin-table admin-generic-table">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Profilo</th>
+                        <th>Registrato il</th>
+                        <th>Stato</th>
+                        <th>Azioni</th>
+                    </tr>
+                </thead>
+                <tbody id="iscrizioni-tbody">
+                    {% for voce in utenti %}
+                    <tr>
+                        <td>{{ voce.email }}</td>
+                        <td>
+                            {% if voce.nome_completo %}
+                                {{ voce.nome_completo }}
+                                {% if voce.grado %}<br><small>{{ voce.grado }}</small>{% endif %}
+                            {% else %}
+                                <span class="admin-action-placeholder">Profilo da popolare</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ voce.created_at_str }}</td>
+                        <td>
+                            {% if voce.account_status == 'pending' %}
+                                <span class="sla-badge sla-badge-urgent">In attesa</span>
+                            {% elif voce.account_status == 'active' %}
+                                <span class="status-active">Attivo</span>
+                            {% else %}
+                                <span class="status-inactive">Rifiutato</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="admin-inline-actions">
+                                <a href="{{ voce.manage_url }}" class="admin-btn-primary">
+                                    {{ 'Popola profilo e approva' if voce.account_status == 'pending' else 'Modifica profilo' }}
+                                </a>
+
+                                {% if voce.account_status in ['pending', 'active'] %}
+                                {% set is_pending = voce.account_status == 'pending' %}
+                                <form method="POST"
+                                      action="{{ voce.reject_url }}"
+                                      data-confirm-title="{{ 'Rifiuta iscrizione' if is_pending else 'Elimina account' }}"
+                                      data-confirm-message="{{ 'Confermi di voler rifiutare la richiesta di iscrizione di ' ~ voce.email ~ '?' if is_pending else 'Confermi di voler eliminare l\'account di ' ~ voce.email ~ '?' }}"
+                                      data-confirm-button="{{ 'Rifiuta' if is_pending else 'Elimina account' }}"
+                                      data-confirm-danger="true">
+                                    <button type="submit" class="admin-btn-reject">
+                                        {{ 'Rifiuta' if is_pending else 'Elimina account' }}
+                                    </button>
+                                </form>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="admin-empty-cell">
+                            Nessun utente trovato in questa categoria.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div id="iscrizioni-pagination"
+             class="admin-pagination"
+             {% if pagination.pages <= 1 %}hidden{% endif %}>
+            <button type="button" id="iscrizioni-prev" class="admin-btn-secondary" {% if not pagination.has_prev %}disabled{% endif %}>
+                ← Precedente
+            </button>
+            <span id="iscrizioni-page-info">
+                Pagina {{ pagination.page }} di {{ pagination.pages }}
+            </span>
+            <button type="button" id="iscrizioni-next" class="admin-btn-secondary" {% if not pagination.has_next %}disabled{% endif %}>
+                Successiva →
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block admin_scripts %}
+<script src="{{ url_for('static', filename='js/admin_iscrizioni.js') }}" defer></script>
+{% endblock %}

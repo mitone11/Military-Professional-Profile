@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}
+Uniformi - MPP
+{% endblock %}
+
+{% block page_container_class %}
+page-container
+{% endblock %}
+
+{% block head %}
+{{ super() }}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/main_dashboard.css') }}">
+{% endblock %}
+
+{% block header_title %}
+MPP - Uniformi dell'Esercito Italiano
+{% endblock %}
+
+{% block header_action %}
+<a href="{{ url_for('main.dashboard') }}" class="header-button">
+    ← Torna alla dashboard
+</a>
+{{ super() }}
+{% endblock %}
+
+{% block content %}
+<main class="page-content">
+    <section>
+        <h3>Scegli cosa fare:</h3>
+    </section>
+
+    <section>
+        <div class="dashboard-container">
+            {% for sezione in sezioni %}
+            <a class="dashboard-card" href="{{ sezione.url }}">
+                <div class="card-icon">{{ sezione.emoji }}</div>
+                <h3>{{ sezione.titolo }}</h3>
+                <p>{{ sezione.descrizione }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+{% endblock %}
