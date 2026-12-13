@@ -29,9 +29,9 @@ from app.models.models import (
     db,
 )
 
-def conta_utenti_online(minuti=None):
-    if minuti is None:
-        minuti = current_app.config["ADMIN_FINESTRA_ONLINE_MINUTI"]
+
+def conta_utenti_online():
+    minuti = current_app.config["ADMIN_FINESTRA_ONLINE_MINUTI"]
     now_utc = datetime.now(timezone.utc).replace(tzinfo=None)
     soglia = now_utc - timedelta(minutes=minuti)
     return (
@@ -64,10 +64,9 @@ def recupera_kpi_iscrizioni():
     }
 
 
-def recupera_pagina_iscrizioni(stato_filtro="pending", q="", page=1, per_page=None):
+def recupera_pagina_iscrizioni(stato_filtro="pending", q="", page=1):
     """Restituisce una pagina di utenti filtrati per stato e ricerca, con paginazione."""
-    if per_page is None:
-        per_page = current_app.config["ADMIN_UTENTI_PER_PAGINA"]
+    per_page = current_app.config["ADMIN_UTENTI_PER_PAGINA"]
     if stato_filtro not in {"pending", "active", "rejected", "all"}:
         stato_filtro = "pending"
     if page < 1:
@@ -157,29 +156,34 @@ def _costruisci_campi_aggiunta_admin():
     return {
         "Incarichi": {
             "campi": [
-                {"nome": "assignment_id", "etichetta": "Incarico", "tipo": "select", "obbligatorio": True, "opzioni": cataloghi["incarichi"]},
-                {"nome": "regiment_id", "etichetta": "Reggimento", "tipo": "select", "obbligatorio": True, "opzioni": cataloghi["reggimenti"]},
+                {"nome": "assignment_id", "etichetta": "Incarico", "tipo": "select", "obbligatorio": True,
+                 "opzioni": cataloghi["incarichi"]},
+                {"nome": "regiment_id", "etichetta": "Reggimento", "tipo": "select", "obbligatorio": True,
+                 "opzioni": cataloghi["reggimenti"]},
                 {"nome": "data_inizio", "etichetta": "Data inizio", "tipo": "date", "obbligatorio": True},
                 {"nome": "data_fine", "etichetta": "Data fine", "tipo": "date", "obbligatorio": False},
             ]
         },
         "Corsi": {
             "campi": [
-                {"nome": "course_id", "etichetta": "Corso", "tipo": "select", "obbligatorio": True, "opzioni": cataloghi["corsi"]},
+                {"nome": "course_id", "etichetta": "Corso", "tipo": "select", "obbligatorio": True,
+                 "opzioni": cataloghi["corsi"]},
                 {"nome": "data_inizio", "etichetta": "Data inizio", "tipo": "date", "obbligatorio": True},
                 {"nome": "data_fine", "etichetta": "Data fine", "tipo": "date", "obbligatorio": False},
             ]
         },
         "Brevetti e qualifiche": {
             "campi": [
-                {"nome": "qualification_id", "etichetta": "Qualifica", "tipo": "select", "obbligatorio": True, "opzioni": cataloghi["qualifiche"]},
+                {"nome": "qualification_id", "etichetta": "Qualifica", "tipo": "select", "obbligatorio": True,
+                 "opzioni": cataloghi["qualifiche"]},
                 {"nome": "data_conseguimento", "etichetta": "Data conseguimento", "tipo": "date", "obbligatorio": True},
                 {"nome": "ente_rilasciante", "etichetta": "Ente rilasciante", "tipo": "text", "obbligatorio": False},
             ]
         },
         "Onorificenze": {
             "campi": [
-                {"nome": "honor_id", "etichetta": "Onorificenza", "tipo": "select", "obbligatorio": True, "opzioni": cataloghi["onorificenze"]},
+                {"nome": "honor_id", "etichetta": "Onorificenza", "tipo": "select", "obbligatorio": True,
+                 "opzioni": cataloghi["onorificenze"]},
                 {"nome": "data_conferimento", "etichetta": "Data conferimento", "tipo": "date", "obbligatorio": True},
                 {"nome": "motivazione", "etichetta": "Motivazione", "tipo": "textarea", "obbligatorio": False},
             ]
@@ -217,8 +221,10 @@ def _valida_dati_aggiunta_admin(sezione, dati, opzioni):
             if data_fine and data_fine < data_inizio:
                 return False, None, "La data fine non può precedere la data inizio."
             return True, {
-                "assignment_id": _valida_id_catalogo(dati, "assignment_id", "Incarico", campi_mappa["assignment_id"]["opzioni"]),
-                "regiment_id": _valida_id_catalogo(dati, "regiment_id", "Reggimento", campi_mappa["regiment_id"]["opzioni"]),
+                "assignment_id": _valida_id_catalogo(dati, "assignment_id", "Incarico",
+                                                     campi_mappa["assignment_id"]["opzioni"]),
+                "regiment_id": _valida_id_catalogo(dati, "regiment_id", "Reggimento",
+                                                   campi_mappa["regiment_id"]["opzioni"]),
                 "data_inizio": data_inizio,
                 "data_fine": data_fine,
             }, None
@@ -241,7 +247,8 @@ def _valida_dati_aggiunta_admin(sezione, dati, opzioni):
             if data_conseguimento is None:
                 return False, None, "Data conseguimento obbligatoria."
             return True, {
-                "qualification_id": _valida_id_catalogo(dati, "qualification_id", "Qualifica", campi_mappa["qualification_id"]["opzioni"]),
+                "qualification_id": _valida_id_catalogo(dati, "qualification_id", "Qualifica",
+                                                        campi_mappa["qualification_id"]["opzioni"]),
                 "data_conseguimento": data_conseguimento,
                 "ente_rilasciante": (dati.get("ente_rilasciante") or "").strip() or None,
             }, None

@@ -4,7 +4,6 @@
    Foglio di stile principale
 ===================================================== */
 
-
 /* =====================================================
    1. VARIABILI E CONTENITORE
 ===================================================== */
@@ -31,7 +30,6 @@
     min-width: 0;
 }
 
-
 /* =====================================================
    2. INTRODUZIONE
 ===================================================== */
@@ -53,7 +51,6 @@
     font-size: 13.5px;
     line-height: 1.45;
 }
-
 
 /* =====================================================
    3. BARRA DI RICERCA
@@ -112,13 +109,11 @@
     box-shadow: 0 0 0 3px rgba(180, 154, 99, 0.15);
 }
 
-
 /* =====================================================
    4. PULSANTI
 ===================================================== */
 
-.search-button,
-.filter-button {
+.search-button, .filter-button {
     padding: 12px 22px;
 
     border: 1px solid var(--search-primary);
@@ -137,26 +132,22 @@
                 transform 0.2s ease;
 }
 
-.search-button:hover,
-.filter-button:hover {
+.search-button:hover, .filter-button:hover {
     background: var(--search-primary-hover);
     border-color: var(--search-primary-hover);
 }
 
-.search-button:active,
-.filter-button:active {
+.search-button:active, .filter-button:active {
     transform: scale(0.98);
 }
 
-.search-button:disabled,
-.filter-button:disabled {
+.search-button:disabled, .filter-button:disabled {
     background: #E2E8F0;
     border-color: #E2E8F0;
     color: #98A2B3;
     cursor: not-allowed;
     transform: none;
 }
-
 
 /* =====================================================
    5. LAYOUT PRINCIPALE
@@ -171,11 +162,9 @@
     padding: 8px 50px 35px;
 }
 
-.search-filters,
-.search-results {
+.search-filters, .search-results {
     min-width: 0;
 }
-
 
 /* =====================================================
    6. PANNELLO FILTRI
@@ -200,27 +189,23 @@
     margin-bottom: 24px;
 }
 
-.filters-heading h3,
-.results-heading h3 {
+.filters-heading h3, .results-heading h3 {
     margin: 0;
     color: var(--search-primary);
     font-size: 19px;
     font-weight: 700;
 }
 
-.filters-heading a,
-.no-results a {
+.filters-heading a, .no-results a {
     color: #8A7040;
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
 }
 
-.filters-heading a:hover,
-.no-results a:hover {
+.filters-heading a:hover, .no-results a:hover {
     text-decoration: underline;
 }
-
 
 /* =====================================================
    7. GRUPPI DI FILTRI
@@ -277,7 +262,6 @@
     display: none;
 }
 
-
 /* Lista checkbox */
 
 .filter-options {
@@ -288,7 +272,6 @@
     overflow-y: auto;
     padding-right: 4px;
 }
-
 
 /* Singola opzione */
 
@@ -305,7 +288,6 @@
     cursor: pointer;
 }
 
-
 /* Checkbox */
 
 .filter-option input[type="checkbox"] {
@@ -319,7 +301,6 @@
     accent-color: var(--search-primary);
     cursor: pointer;
 }
-
 
 /* =====================================================
    8. INTESTAZIONE RISULTATI
@@ -343,7 +324,6 @@
     font-size: 14px;
 }
 
-
 /* =====================================================
    9. GRIGLIA PROFILI
 ===================================================== */
@@ -358,7 +338,6 @@
 .profiles-grid[hidden] {
     display: none !important;
 }
-
 
 /* =====================================================
    10. SCHEDA PROFILO
@@ -390,7 +369,6 @@
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
-
 /* Parte superiore */
 
 .profile-card-main {
@@ -400,7 +378,6 @@
 
     min-height: 62px;
 }
-
 
 /* Foto profilo */
 
@@ -433,7 +410,6 @@
     border-radius: 50%;
 }
 
-
 /* Nome e grado */
 
 .profile-identity {
@@ -456,7 +432,6 @@
     color: var(--search-muted);
     font-size: 13px;
 }
-
 
 /* Reggimento */
 
@@ -483,7 +458,6 @@
     line-height: 1.4;
 }
 
-
 /* Link carriera */
 
 .profile-card-link {
@@ -508,7 +482,6 @@
 .profile-card-link:hover {
     color: #8A7040;
 }
-
 
 /* =====================================================
    11. NESSUN RISULTATO
@@ -553,7 +526,6 @@
     background: var(--search-primary-hover);
 }
 
-
 /* =====================================================
    12. PAGINAZIONE
 ===================================================== */
@@ -589,7 +561,6 @@
     cursor: not-allowed;
 }
 
-
 /* =====================================================
    13. CARICAMENTO
 ===================================================== */
@@ -606,34 +577,9 @@
     font-weight: 600;
 }
 
-.search-loading[hidden],
-.no-results[hidden],
-.pagination[hidden] {
+.search-loading[hidden], .no-results[hidden], .pagination[hidden] {
     display: none !important;
 }
-
-
-/* =====================================================
-   14. RESET FILTRI
-===================================================== */
-
-.reset-filters {
-    padding: 0;
-
-    border: none;
-    background: transparent;
-
-    color: #8A7040;
-    font-size: 13px;
-    font-weight: 600;
-
-    cursor: pointer;
-}
-
-.reset-filters:hover {
-    text-decoration: underline;
-}
-
 
 /* =====================================================
    15. SPAZIATURA CONTENUTO DASHBOARD
@@ -642,7 +588,6 @@
 .page-content:has(.search-page) {
     padding-bottom: 55px;
 }
-
 
 /* =====================================================
    16. TABLET
@@ -665,7 +610,6 @@
 
 }
 
-
 /* =====================================================
    17. SCHERMI MEDI E PICCOLI
 ===================================================== */
@@ -685,7 +629,6 @@
     }
 
 }
-
 
 /* =====================================================
    18. MOBILE

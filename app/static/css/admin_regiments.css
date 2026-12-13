@@ -3,7 +3,7 @@
    MPP - GESTIONE REGGIMENTI
    ========================================== */
 
-.admin-regiments-container {
+.admin-table-container {
     width: 100%;
     margin-top: 26px;
     overflow: hidden;
@@ -17,7 +17,7 @@
 
 /* INTESTAZIONE */
 
-.admin-regiments-header {
+.admin-table-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -29,14 +29,14 @@
     border-bottom: 1px solid #e7ebef;
 }
 
-.admin-regiments-header h2 {
+.admin-table-header h2 {
     margin: 0;
     color: #1b3650;
     font-size: 19px;
     font-weight: 700;
 }
 
-.admin-regiments-header span {
+.admin-table-header span {
     color: #58718b;
     font-size: 14px;
     font-weight: 600;
@@ -89,28 +89,23 @@
 
 /* COLONNE */
 
-.admin-table th:nth-child(1),
-.admin-table td:nth-child(1) {
+.admin-table th:nth-child(1), .admin-table td:nth-child(1) {
     width: 35%;
 }
 
-.admin-table th:nth-child(2),
-.admin-table td:nth-child(2) {
+.admin-table th:nth-child(2), .admin-table td:nth-child(2) {
     width: 25%;
 }
 
-.admin-table th:nth-child(3),
-.admin-table td:nth-child(3) {
+.admin-table th:nth-child(3), .admin-table td:nth-child(3) {
     width: 13%;
 }
 
-.admin-table th:nth-child(4),
-.admin-table td:nth-child(4) {
+.admin-table th:nth-child(4), .admin-table td:nth-child(4) {
     width: 12%;
 }
 
-.admin-table th:nth-child(5),
-.admin-table td:nth-child(5) {
+.admin-table th:nth-child(5), .admin-table td:nth-child(5) {
     width: 15%;
 }
 
@@ -141,8 +136,7 @@
 
 /* STATO */
 
-.status-active,
-.status-inactive {
+.status-active, .status-inactive {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -185,7 +179,7 @@
 
 @media (max-width: 768px) {
 
-    .admin-regiments-header {
+    .admin-table-header {
         align-items: flex-start;
         flex-direction: column;
         padding: 18px;
@@ -195,7 +189,7 @@
         font-size: 23px;
     }
 
-    .admin-regiments-header h2 {
+    .admin-table-header h2 {
         font-size: 17px;
     }
 
@@ -242,34 +236,9 @@
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.admin-search-wrapper input:focus,
-.admin-filter-wrapper select:focus {
+.admin-search-wrapper input:focus {
     border-color: #5579a5;
     box-shadow: 0 0 0 3px rgba(85, 121, 165, 0.12);
-}
-
-.admin-filter-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    color: #58718b;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.admin-filter-wrapper select {
-    padding: 11px 14px;
-
-    color: #354b60;
-    background: #ffffff;
-
-    border: 1px solid #dce3ea;
-    border-radius: 8px;
-
-    font-size: 14px;
-    outline: none;
-    cursor: pointer;
 }
 
 /* ==========================================
@@ -304,20 +273,6 @@
     transform: translateY(-1px);
 }
 
-/* ==========================================
-   FOOTER TABELLA
-   ========================================== */
-
-.admin-regiments-footer {
-    padding: 14px 26px;
-
-    color: #8291a0;
-    background: #fbfcfd;
-
-    border-top: 1px solid #e7ebef;
-    font-size: 13px;
-}
-
 /* RISULTATI VUOTI */
 
 .admin-table tr[hidden] {
@@ -349,7 +304,7 @@
         justify-content: space-between;
     }
 
-    .admin-regiments-header {
+    .admin-table-header {
         align-items: stretch;
     }
 
@@ -414,8 +369,7 @@
     font-weight: 650;
 }
 
-.admin-form-group input,
-.admin-form-group textarea {
+.admin-form-group input, .admin-form-group textarea {
     width: 100%;
     padding: 12px 14px;
 
@@ -438,8 +392,7 @@
     line-height: 1.6;
 }
 
-.admin-form-group input:focus,
-.admin-form-group textarea:focus {
+.admin-form-group input:focus, .admin-form-group textarea:focus {
     border-color: #5579a5;
     box-shadow: 0 0 0 3px rgba(85, 121, 165, 0.12);
 }
@@ -475,8 +428,7 @@
     margin-bottom: 35px;
 }
 
-.admin-save-button,
-.admin-cancel-button {
+.admin-save-button, .admin-cancel-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -529,8 +481,7 @@
         flex-direction: column-reverse;
     }
 
-    .admin-save-button,
-    .admin-cancel-button {
+    .admin-save-button, .admin-cancel-button {
         width: 100%;
         box-sizing: border-box;
     }

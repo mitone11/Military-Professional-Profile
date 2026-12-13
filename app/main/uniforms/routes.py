@@ -104,7 +104,6 @@ def crea_la_tua_uniforme():
         uniforme_svg = _prepara_svg_uniforme(percorso_svg, prefisso_uniforms)
     except OSError:
         uniforme_svg = None
-
     return render_template(
         "uniforms/uniform_configurator.html",
         uniforme_svg=uniforme_svg

@@ -8,53 +8,6 @@
     }
 }
 
-.aggiunta-item {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-
-    padding: 22px;
-    margin-bottom: 20px;
-
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-}
-
-.aggiunta-item h3 {
-    margin: 0 0 8px;
-    font-size: 17px;
-    font-weight: 600;
-    color: #1e293b;
-}
-
-.aggiunta-item label {
-    font-size: 13px;
-    font-weight: 600;
-    color: #475569;
-}
-
-.aggiunta-item select {
-    width: 100%;
-    padding: 12px 14px;
-
-    background-color: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-
-    font-size: 14px;
-    color: #334155;
-
-    cursor: pointer;
-    outline: none;
-    box-sizing: border-box;
-}
-
-.aggiunta-item select:focus {
-    border-color: #64748b;
-    box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.12);
-}
-
 .suggestion-item input[type="file"] {
     width: 100%;
     padding: 12px;
@@ -90,8 +43,6 @@
     cursor: pointer;
 }
 
-.aggiunta-add-button,
-.suggestion-add-button,
 .suggestion-submit-button {
     display: flex;
     align-items: center;
@@ -107,28 +58,6 @@
 
     cursor: pointer;
     transition: 0.2s ease;
-}
-
-.aggiunta-add-button {
-    background-color: #f0fdf4;
-    border: 1px dashed #86efac;
-    color: #166534;
-}
-
-.aggiunta-add-button:hover {
-    background-color: #dcfce7;
-    border-color: #4ade80;
-}
-
-.suggestion-add-button {
-    background-color: #ffffff;
-    border: 1px dashed #94a3b8;
-    color: #475569;
-}
-
-.suggestion-add-button:hover {
-    background-color: #f1f5f9;
-    border-color: #64748b;
 }
 
 .suggestion-submit-button {
@@ -218,9 +147,6 @@
 }
 
 @media (max-width: 600px) {
-    .aggiunta-item {
-        padding: 16px;
-    }
 
     .career-modal {
         padding: 12px;
@@ -339,124 +265,6 @@
     }
 }
 
-.suggestion-remove-button {
-    align-self: flex-end;
-
-    padding: 8px 12px;
-
-    background-color: #fff1f2;
-    border: 1px solid #fecdd3;
-    border-radius: 7px;
-
-    color: #be123c;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.suggestion-remove-button:hover {
-    background-color: #ffe4e6;
-    border-color: #fda4af;
-}
-
-.suggestion-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-}
-
-.suggestion-navigation {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.suggestion-navigation[hidden] {
-    display: none;
-}
-
-.suggestion-navigation button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 38px;
-    height: 38px;
-
-    padding: 0;
-
-    background-color: #eff6ff;
-    border: 1px solid #bfdbfe;
-    border-radius: 10px;
-
-    color: #2563eb;
-    cursor: pointer;
-
-    transition: all 0.2s ease;
-}
-
-.suggestion-navigation button svg {
-    width: 21px;
-    height: 21px;
-
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.suggestion-navigation button:hover:not(:disabled) {
-    background-color: #dbeafe;
-    border-color: #93c5fd;
-    transform: translateY(-1px);
-}
-
-.suggestion-navigation button:disabled {
-    background-color: #f1f5f9;
-    border-color: #e2e8f0;
-    color: #cbd5e1;
-    cursor: not-allowed;
-}
-
-.suggestion-counter {
-    min-width: 38px;
-    text-align: center;
-    font-size: 14px;
-    font-weight: 600;
-    color: #64748b;
-}
-
-.suggestion-limit-message {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-
-    width: fit-content;
-    max-width: 100%;
-    box-sizing: border-box;
-
-    padding: 9px 12px;
-    margin: -10px 0 18px;
-
-    background-color: #fff1f2;
-    border: 1px solid #fecdd3;
-    border-radius: 8px;
-
-    color: #dc2626;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.suggestion-limit-message[hidden] {
-    display: none;
-}
-
 #close-limit-message {
     flex-shrink: 0;
 
@@ -474,168 +282,6 @@
 
 #close-limit-message:hover {
     color: #991b1b;
-}
-
-.aggiunta-fields[hidden] {
-    display: none;
-}
-
-.aggiunta-fields {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.aggiunta-field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-@media (max-width: 500px) {
-}
-
-.aggiunta-date-row .aggiunta-field input[type="date"]:focus {
-    outline: none;
-    border-color: #64748b;
-    box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.15);
-}
-
-.aggiunta-item[hidden],
-.aggiunta-fields[hidden],
-.aggiunta-navigation[hidden] {
-    display: none !important;
-}
-
-.aggiunta-navigation {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.aggiunta-navigation button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    background: white;
-    cursor: pointer;
-}
-
-.aggiunta-navigation button svg {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-}
-
-.aggiunta-navigation button:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-}
-
-.aggiunta-counter {
-    font-size: 13px;
-    color: #64748b;
-}
-
-.aggiunta-remove-button {
-    margin-top: 16px;
-}
-
-@media (max-width: 500px) {
-}
-
-.aggiunta-date-label-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 22px;
-    gap: 8px;
-}
-
-.aggiunta-date-label-row > label:first-child {
-    margin: 0;
-}
-
-.aggiunta-date-label-row .aggiunta-in-corso {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin: 0;
-    font-size: 13px;
-    font-weight: 500;
-    white-space: nowrap;
-    cursor: pointer;
-}
-
-.aggiunta-in-corso input[type="checkbox"] {
-    width: 15px;
-    height: 15px;
-    margin: 0;
-    accent-color: #2563eb;
-    cursor: pointer;
-}
-
-.aggiunta-date-row input[type="month"],
-.aggiunta-field input:not([type="checkbox"]):not([type="file"]),
-.aggiunta-field select,
-.aggiunta-field textarea {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 12px 14px;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    background-color: #ffffff;
-    color: #1e293b;
-    font-family: inherit;
-    font-size: 15px;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.aggiunta-field input:not([type="checkbox"]),
-.aggiunta-field select {
-    min-height: 48px;
-}
-
-.aggiunta-field textarea {
-    min-height: 110px;
-    resize: vertical;
-    line-height: 1.5;
-}
-
-.aggiunta-field input:focus,
-.aggiunta-field select:focus,
-.aggiunta-field textarea:focus {
-    outline: none;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
-}
-
-.aggiunta-field input:disabled,
-.aggiunta-field select:disabled,
-.aggiunta-field textarea:disabled {
-    background-color: #f1f5f9;
-    color: #94a3b8;
-    cursor: not-allowed;
-}
-
-.aggiunta-field > label {
-    display: block;
-    margin-bottom: 0;
-    font-weight: 600;
-    color: #334155;
-}
-
-.aggiunta-field {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-width: 0;
 }
 
 .aggiunta-file-list {
@@ -662,62 +308,6 @@
     overflow-wrap: anywhere;
 }
 
-.aggiunta-file-remove {
-    flex-shrink: 0;
-    border: none;
-    background: transparent;
-    color: #dc2626;
-    font-size: 21px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.aggiunta-file-remove:hover {
-    color: #991b1b;
-}
-
-.aggiunta-date-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    align-items: end;
-    width: 100%;
-}
-
-.aggiunta-date-row .aggiunta-field {
-    min-width: 0;
-}
-
-.aggiunta-date-row input[type="month"],
-.aggiunta-date-row input[type="date"] {
-    width: 100%;
-    min-height: 48px;
-    box-sizing: border-box;
-}
-
-.aggiunta-date-row input[type="date"],
-.aggiunta-date-row input[type="month"] {
-    padding: 12px 14px;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    background: #ffffff;
-    color: #1e293b;
-    font: inherit;
-}
-
-.aggiunta-date-row input[type="date"]:focus,
-.aggiunta-date-row input[type="month"]:focus {
-    outline: none;
-    border-color: #64748b;
-    box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.15);
-}
-
-@media (max-width: 500px) {
-    .aggiunta-date-row {
-        grid-template-columns: 1fr;
-    }
-}
-
 .career-actions {
     display: grid;
     grid-template-columns: repeat(2, max-content);
@@ -726,8 +316,7 @@
     align-content: center;
 }
 
-.career-actions button,
-.career-actions a {
+.career-actions button, .career-actions a {
     white-space: nowrap;
     margin: 0;
 }
@@ -737,12 +326,10 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .career-actions button,
-    .career-actions a {
+    .career-actions button, .career-actions a {
         white-space: normal;
     }
 }
-
 
 .career-file-error {
     display: flex;
@@ -760,38 +347,6 @@
 }
 
 .career-file-error[hidden] {
-    display: none;
-}
-
-.career-file-error-close {
-    flex-shrink: 0;
-    border: none;
-    background: transparent;
-    color: #b91c1c;
-    font-size: 18px;
-    line-height: 1;
-    cursor: pointer;
-    padding: 0 2px;
-}
-
-.career-file-error-close:hover {
-    color: #7f1d1d;
-}
-
-
-.suggestion-add-guide {
-    display: block;
-    margin: 6px 0 10px;
-    padding: 8px 10px;
-    border-left: 3px solid #355c7d;
-    border-radius: 6px;
-    background: #f1f5f9;
-    color: #334155;
-    font-size: 0.85rem;
-    line-height: 1.4;
-}
-
-.suggestion-add-guide[hidden] {
     display: none;
 }
 
@@ -825,7 +380,6 @@
     gap: 10px;
     margin-top: 16px;
 }
-
 
 .career-modal-subtitle {
     margin: 4px 0 0;

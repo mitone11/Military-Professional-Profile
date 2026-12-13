@@ -25,8 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const CATEGORIE_OPZIONALI = new Set(["brevetti", "corsi", "reggimento", "comando"]);
     const CATEGORIA_DOPPIO_SLOT = "corsi";
     const SLOT_CORSI = [
-        { codice: "SX", cx: 665.5, cy: 679.5 }, // Area a sinistra del bottone
-        { codice: "DX", cx: 756.0, cy: 679.5 }  // Area a destra del bottone
+        {codice: "SX", cx: 665.5, cy: 679.5}, // Area a sinistra del bottone
+        {codice: "DX", cx: 756.0, cy: 679.5}  // Area a destra del bottone
     ];
 
     const viewer = document.getElementById("uniforme-viewer");
@@ -162,7 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const id_categoria = leggiEtichetta(gruppo);
         if (!id_categoria) return;
         const elementi = Array.from(gruppo.children).filter(el => leggiEtichetta(el));
-        categorie.set(id_categoria, { id: id_categoria, titolo: titoloCategoria(id_categoria), gruppo, elementi });
+        categorie.set(id_categoria, {id: id_categoria, titolo: titoloCategoria(id_categoria), gruppo, elementi});
     });
 
     // Figure base uomo / donna
@@ -203,7 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
             elemento.setAttribute("aria-label", titoloCategoria(label));   // Nome leggibile letto dagli screen reader (es. "Grado Sinistro")
             elemento.setAttribute("aria-pressed", "false");                // Stato premuto/selezionato ("true" quando la zona è attiva)
             // Oggetto salvato in `zone`: `gruppo` prende la parte prima di "_" (es. "grado_sinistro" -> "grado") per collegarsi a "gradi"
-            return { elemento, label, nome: titoloCategoria(label), gruppo: normalizza(label.split("_")[0]) };
+            return {elemento, label, nome: titoloCategoria(label), gruppo: normalizza(label.split("_")[0])};
         });
 
     function categoriaDellaZona(zona) {
@@ -287,7 +287,9 @@ document.addEventListener("DOMContentLoaded", () => {
         // Posiziona i corsi selezionati nei due slot ai lati del bottone.
         const categoria = categorie.get(CATEGORIA_DOPPIO_SLOT);
         if (!categoria) return;
-        categoria.elementi.forEach(el => { el.style.display = "none"; }); // Nasconde tutti i corsi prima di riposizionare
+        categoria.elementi.forEach(el => {
+            el.style.display = "none";
+        }); // Nasconde tutti i corsi prima di riposizionare
 
         corsiSelezionati.forEach((el, idx) => {
             const slot = SLOT_CORSI[idx];                                // idx 0 -> SX, idx 1 -> DX
@@ -395,8 +397,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const sel = isNessuno
                 ? !attivo
                 : Boolean(attivo) && (pulsante.dataset.opzioneChiave
-                    ? pulsante.dataset.opzioneChiave === chiaveAttiva
-                    : pulsante.dataset.elementoSvg === attivo.id);
+                ? pulsante.dataset.opzioneChiave === chiaveAttiva
+                : pulsante.dataset.elementoSvg === attivo.id);
 
             pulsante.classList.toggle("is-selected", sel);                  // Evidenzia/disevidenzia il pulsante
             pulsante.setAttribute("aria-pressed", String(sel));            // Aggiorna stato ("true"/"false") per screen reader
@@ -443,7 +445,10 @@ document.addEventListener("DOMContentLoaded", () => {
             barraRicerca.addEventListener("input", () => {
                 const q = normalizza(barraRicerca.value);
                 griglia.querySelectorAll("[data-elemento-svg]").forEach(btn => {
-                    if (btn.dataset.elementoSvg === "__nessuno__") { btn.style.display = ""; return; }
+                    if (btn.dataset.elementoSvg === "__nessuno__") {
+                        btn.style.display = "";
+                        return;
+                    }
                     btn.style.display = (!q || normalizza(btn.textContent).includes(q)) ? "" : "none";
                 });
             });
@@ -458,7 +463,10 @@ document.addEventListener("DOMContentLoaded", () => {
             btn.dataset.elementoSvg = dataId;
             if (chiaveGenere) btn.dataset.opzioneChiave = chiaveGenere;
             btn.textContent = testo;
-            btn.addEventListener("click", e => { e.stopPropagation(); onClick(); });
+            btn.addEventListener("click", e => {
+                e.stopPropagation();
+                onClick();
+            });
             griglia.appendChild(btn);
         }
 
@@ -508,7 +516,10 @@ document.addEventListener("DOMContentLoaded", () => {
     function selezionaZona(zona) {
         // Seleziona una zona interattiva e apre la relativa categoria (o mostra avviso se non collegata).
         const categoryId = categoriaDellaZona(zona);
-        if (categoryId) { mostraCategoria(categoryId); return; }
+        if (categoryId) {
+            mostraCategoria(categoryId);
+            return;
+        }
         categoriaAttiva = null;
         zonaAttiva = zona;
         titolo.textContent = zona.nome;
@@ -539,7 +550,10 @@ document.addEventListener("DOMContentLoaded", () => {
             btn.className = "uniforme-categoria";
             btn.textContent = categoria.titolo;
             btn.dataset.categoria = categoria.id;
-            btn.addEventListener("click", e => { e.stopPropagation(); mostraCategoria(categoria.id); });
+            btn.addEventListener("click", e => {
+                e.stopPropagation();
+                mostraCategoria(categoria.id);
+            });
             griglia.appendChild(btn);
         });
         opzioni.appendChild(griglia);
@@ -548,7 +562,10 @@ document.addEventListener("DOMContentLoaded", () => {
     zone.forEach(zona => {
         zona.elemento.addEventListener("mouseenter", () => zona.elemento.classList.add("is-hover"));
         zona.elemento.addEventListener("mouseleave", () => zona.elemento.classList.remove("is-hover"));
-        zona.elemento.addEventListener("click", e => { e.stopPropagation(); selezionaZona(zona); });
+        zona.elemento.addEventListener("click", e => {
+            e.stopPropagation();
+            selezionaZona(zona);
+        });
     });
 
     // Click fuori dalle zone dell'SVG e fuori dalla sidebar: chiude la categoria aperta e torna alla lista principale

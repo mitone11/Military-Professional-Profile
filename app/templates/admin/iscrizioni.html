@@ -16,12 +16,12 @@
     </p>
 
     <section class="admin-kpi-grid">
-        {% for label, value, sub, cls in [
-            ('In attesa', kpi.in_attesa, 'Da completare', ''),
-            ('Account attivi', kpi.attivi, 'Profili approvati', 'kpi-success'),
-            ('Rifiutati', kpi.rifiutati, 'Richieste respinte', '')
+        {% for label, value, sub in [
+            ('In attesa', kpi.in_attesa, 'Da completare'),
+            ('Account attivi', kpi.attivi, 'Profili approvati'),
+            ('Rifiutati', kpi.rifiutati, 'Richieste respinte')
         ] %}
-        <div class="admin-kpi-card {{ cls }}">
+        <div class="admin-kpi-card">
             <span class="admin-kpi-label">{{ label }}</span>
             <span class="admin-kpi-value">{{ value }}</span>
             <span class="admin-kpi-sub">{{ sub }}</span>
@@ -44,8 +44,8 @@
         {% endfor %}
     </nav>
 
-    <div class="admin-regiments-container">
-        <div class="admin-regiments-header">
+    <div class="admin-table-container">
+        <div class="admin-table-header">
             <div>
                 <h2 id="iscrizioni-titolo">
                     {% if stato_filtro == 'pending' %}Utenti in attesa di approvazione
@@ -140,13 +140,13 @@
         <div id="iscrizioni-pagination"
              class="admin-pagination"
              {% if pagination.pages <= 1 %}hidden{% endif %}>
-            <button type="button" id="iscrizioni-prev" class="admin-btn-secondary" {% if not pagination.has_prev %}disabled{% endif %}>
+            <button type="button" id="iscrizioni-prev" class="admin-btn-secondary" {% if not pagination.has_prev %}hidden{% endif %}>
                 ← Precedente
             </button>
             <span id="iscrizioni-page-info">
                 Pagina {{ pagination.page }} di {{ pagination.pages }}
             </span>
-            <button type="button" id="iscrizioni-next" class="admin-btn-secondary" {% if not pagination.has_next %}disabled{% endif %}>
+            <button type="button" id="iscrizioni-next" class="admin-btn-secondary" {% if not pagination.has_next %}hidden{% endif %}>
                 Successiva →
             </button>
         </div>

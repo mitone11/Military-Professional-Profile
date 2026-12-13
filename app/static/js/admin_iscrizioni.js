@@ -1,5 +1,6 @@
-/* Ricerca, cambio tab e paginazione via fetch per admin/iscrizioni nello stile di search_profiles.js. */
+/* Ricerca, cambio tab e paginazione via fetch per la pagina admin/iscrizioni. */
 
+// Riferimenti agli elementi HTML della pagina e dell'endpoint API (letto da data-api-url)
 const pageRoot = document.getElementById("iscrizioni-page");
 const apiUrl = pageRoot?.dataset.apiUrl;
 const searchForm = document.getElementById("iscrizioni-search-form");
@@ -14,6 +15,7 @@ const nextBtn = document.getElementById("iscrizioni-next");
 const pageInfoEl = document.getElementById("iscrizioni-page-info");
 const tabButtons = document.querySelectorAll(".admin-tab[data-stato]");
 
+// Titoli mostrati sopra la tabella in base al filtro di stato attivo
 const TITOLI_STATO = {
     pending: "Utenti in attesa di approvazione",
     active: "Utenti attivi",
@@ -21,17 +23,20 @@ const TITOLI_STATO = {
     all: "Tutti gli utenti registrati",
 };
 
+// Stato corrente sincronizzato con il render iniziale prodotto da Jinja2
 let currentStato = pageRoot?.dataset.stato || "pending";
 let currentPage = Number(pageRoot?.dataset.currentPage || 1);
 let totalPages = Number(pageRoot?.dataset.totalPages || 1);
 let tempoRicerca;
 
+// Costruisce una riga <tr> sicura (createElement + textContent, anti-XSS) per un utente restituito dall'API
 function creaRigaUtente(voce) {
     const tr = document.createElement("tr");
 
     const tdEmail = document.createElement("td");
     tdEmail.textContent = voce.email;
 
+    // Mostra nome completo e grado se il profilo è già stato popolato
     const tdProfilo = document.createElement("td");
     if (voce.nome_completo) {
         tdProfilo.appendChild(document.createTextNode(voce.nome_completo));
@@ -51,6 +56,7 @@ function creaRigaUtente(voce) {
     const tdData = document.createElement("td");
     tdData.textContent = voce.created_at_str;
 
+    // Badge visivo in base allo stato dell'account
     const tdStato = document.createElement("td");
     const badge = document.createElement("span");
     if (voce.account_status === "pending") {
@@ -65,6 +71,7 @@ function creaRigaUtente(voce) {
     }
     tdStato.appendChild(badge);
 
+    // Colonna azioni: link di gestione profilo + form POST di rifiuto/eliminazione con popup conferma
     const tdAzioni = document.createElement("td");
     const actionsDiv = document.createElement("div");
     actionsDiv.className = "admin-inline-actions";
@@ -88,6 +95,7 @@ function creaRigaUtente(voce) {
         btnReject.textContent = label;
         form.appendChild(btnReject);
 
+        // Intercetta l'invio per chiedere conferma tramite popup modale prima della POST
         form.addEventListener("submit", (event) => {
             if (!window.CareerConfirm) return;
             event.preventDefault();
@@ -114,6 +122,7 @@ function creaRigaUtente(voce) {
     return tr;
 }
 
+// Aggiorna tab attivo, titolo, contatore, righe tabella e pulsanti di paginazione con i dati dell'API
 function aggiornaRisultati(data) {
     const risultati = data.results || [];
     const paginazione = data.pagination;
@@ -145,12 +154,13 @@ function aggiornaRisultati(data) {
 
     if (paginationEl) {
         paginationEl.hidden = risultati.length === 0 || totalPages <= 1;
-        if (prevBtn) prevBtn.disabled = !paginazione.has_prev;
-        if (nextBtn) nextBtn.disabled = !paginazione.has_next;
+        if (prevBtn) prevBtn.hidden = !paginazione.has_prev;
+        if (nextBtn) nextBtn.hidden = !paginazione.has_next;
         if (pageInfoEl) pageInfoEl.textContent = `Pagina ${currentPage} di ${totalPages}`;
     }
 }
 
+// Esegue la richiesta GET asincrona per lo stato e la pagina richiesti
 function cercaIscrizioni(stato, pagina) {
     if (!apiUrl) return;
     const parametri = new URLSearchParams({
@@ -180,6 +190,7 @@ function cercaIscrizioni(stato, pagina) {
         });
 }
 
+// Cambio tab di stato: annulla eventuali ricerche in attesa e riparte da pagina 1
 tabButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
         clearTimeout(tempoRicerca);
@@ -187,6 +198,7 @@ tabButtons.forEach((btn) => {
     });
 });
 
+// Invio esplicito del form di ricerca senza ricaricare la pagina
 if (searchForm) {
     searchForm.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -195,6 +207,7 @@ if (searchForm) {
     });
 }
 
+// Ricerca automatica mentre si digita con debounce di 400ms
 if (searchInput) {
     searchInput.addEventListener("input", () => {
         clearTimeout(tempoRicerca);
@@ -204,6 +217,7 @@ if (searchInput) {
     });
 }
 
+// Navigazione tra le pagine dei risultati
 if (prevBtn) {
     prevBtn.addEventListener("click", () => {
         if (currentPage > 1) {

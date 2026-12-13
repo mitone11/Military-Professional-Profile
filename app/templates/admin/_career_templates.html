@@ -26,7 +26,7 @@
                     </label>
                 </div>
                 {% else %}
-                <label>{{ campo.etichetta }}{% if campo.obbligatorio %} *{% endif %}</label>
+                <label>{{ campo.etichetta }}</label>
                 {% endif %}
 
                 {% if campo.tipo == "select" %}
@@ -59,7 +59,7 @@
 
         <div class="admin-form-actions">
             <button type="submit" class="admin-btn-approve">
-                Salva {{ nome_sezione|lower }}
+                Salva
             </button>
         </div>
     </form>

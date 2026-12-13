@@ -35,7 +35,6 @@
     color: var(--text-secondary, #555);
 }
 
-
 /* ==========================================
    LAYOUT PRINCIPALE
 ========================================== */
@@ -46,7 +45,6 @@
     gap: 18px;
     align-items: start;
 }
-
 
 /* ==========================================
    CONTENITORE FIGURA
@@ -71,7 +69,6 @@
     overflow: hidden;
 }
 
-
 /* Barra pulsanti figura / esportazione / foto profilo */
 
 .uniformi-page [hidden] {
@@ -95,8 +92,7 @@
     z-index: 10;
 }
 
-.change-svg-button,
-.uniforme-action-button {
+.change-svg-button, .uniforme-action-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -132,8 +128,7 @@
     background-color: #8c723c;
 }
 
-.change-svg-button:hover,
-.uniforme-action-button:hover {
+.change-svg-button:hover, .uniforme-action-button:hover {
     background-color: #274b6b;
 }
 
@@ -141,8 +136,7 @@
     background-color: #a38649;
 }
 
-.change-svg-button:active,
-.uniforme-action-button:active {
+.change-svg-button:active, .uniforme-action-button:active {
     transform: scale(0.98);
 }
 
@@ -189,7 +183,6 @@
     box-shadow: 0 0 0 2px rgba(180, 154, 99, 0.16);
 }
 
-
 /* Visualizzatore SVG */
 
 #uniforme-viewer {
@@ -214,7 +207,6 @@
     object-fit: contain;
 }
 
-
 /* ==========================================
    AREE INTERATTIVE
 ========================================== */
@@ -237,8 +229,7 @@
         stroke-width 0.18s ease;
 }
 
-#uniforme-viewer .mpp-hotspot:hover,
-#uniforme-viewer .mpp-hotspot.is-hover {
+#uniforme-viewer .mpp-hotspot:hover, #uniforme-viewer .mpp-hotspot.is-hover {
     fill-opacity: 0.30 !important;
     stroke-opacity: 1 !important;
     stroke-width: 5px !important;
@@ -259,7 +250,6 @@
     stroke-opacity: 1 !important;
     stroke-width: 5px !important;
 }
-
 
 /* ==========================================
    PANNELLO LATERALE
@@ -292,7 +282,6 @@
     font-size: 14px;
 }
 
-
 /* ==========================================
    OPZIONI
 ========================================== */
@@ -311,7 +300,6 @@
     border-radius: 8px;
     font-size: 14px;
 }
-
 
 /* ==========================================
    SCELTA COPRICAPI
@@ -372,7 +360,6 @@
     text-align: center;
 }
 
-
 /* ==========================================
    CARICAMENTO / ERRORI
 ========================================== */
@@ -382,7 +369,6 @@
     text-align: center;
     color: var(--text-secondary, #777);
 }
-
 
 /* ==========================================
    RESPONSIVE - TABLET
@@ -407,7 +393,6 @@
         max-height: 75vh;
     }
 }
-
 
 /* ==========================================
    RESPONSIVE - SMARTPHONE
@@ -454,7 +439,6 @@
     }
 }
 
-
 /* ==========================================
    CATEGORIE NEL PANNELLO LATERALE
 ========================================== */
@@ -493,15 +477,13 @@
     line-height: 1;
 }
 
-.uniforme-categoria:hover,
-.uniforme-categoria:focus-visible {
+.uniforme-categoria:hover, .uniforme-categoria:focus-visible {
     border-color: #B49A63;
     background: var(--background-secondary, #f7f6f2);
     box-shadow: 0 3px 12px rgba(0, 0, 0, .07);
     outline: none;
     transform: translateY(-1px);
 }
-
 
 /* Pulsante per tornare all'elenco delle categorie */
 
@@ -525,22 +507,9 @@
     background: #274b6b;
 }
 
-
 /* Stile condiviso per tutti i pulsanti generati da uniforms.js */
 
-.uniforme-opzioni-grid,
-.gradi-grid,
-.copricapo-grid,
-.baveri-grid,
-.nastrini-grid,
-.cravatta-grid,
-.cordino-grid,
-.gocce-grid,
-.reggimento-grid,
-.comando-grid,
-.corsi-grid,
-.missioni-grid,
-.brevetti-grid {
+.uniforme-opzioni-grid, .gradi-grid, .copricapo-grid, .baveri-grid, .nastrini-grid, .cravatta-grid, .cordino-grid, .gocce-grid, .reggimento-grid, .comando-grid, .corsi-grid, .missioni-grid, .brevetti-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
@@ -549,19 +518,7 @@
     padding-right: 4px;
 }
 
-.uniforme-opzione,
-.gradi-option,
-.copricapo-option,
-.baveri-option,
-.nastrini-option,
-.cravatta-option,
-.cordino-option,
-.gocce-option,
-.reggimento-option,
-.comando-option,
-.corsi-option,
-.missioni-option,
-.brevetti-option {
+.uniforme-opzione, .gradi-option, .copricapo-option, .baveri-option, .nastrini-option, .cravatta-option, .cordino-option, .gocce-option, .reggimento-option, .comando-option, .corsi-option, .missioni-option, .brevetti-option {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -582,36 +539,12 @@
                 box-shadow .2s ease, transform .15s ease;
 }
 
-.uniforme-opzione:hover,
-.gradi-option:hover,
-.copricapo-option:hover,
-.baveri-option:hover,
-.nastrini-option:hover,
-.cravatta-option:hover,
-.cordino-option:hover,
-.gocce-option:hover,
-.reggimento-option:hover,
-.comando-option:hover,
-.corsi-option:hover,
-.missioni-option:hover,
-.brevetti-option:hover {
+.uniforme-opzione:hover, .gradi-option:hover, .copricapo-option:hover, .baveri-option:hover, .nastrini-option:hover, .cravatta-option:hover, .cordino-option:hover, .gocce-option:hover, .reggimento-option:hover, .comando-option:hover, .corsi-option:hover, .missioni-option:hover, .brevetti-option:hover {
     border-color: #B49A63;
     background: var(--background-secondary, #f7f6f2);
 }
 
-.uniforme-opzione.is-selected,
-.gradi-option.is-selected,
-.copricapo-option.is-selected,
-.baveri-option.is-selected,
-.nastrini-option.is-selected,
-.cravatta-option.is-selected,
-.cordino-option.is-selected,
-.gocce-option.is-selected,
-.reggimento-option.is-selected,
-.comando-option.is-selected,
-.corsi-option.is-selected,
-.missioni-option.is-selected,
-.brevetti-option.is-selected {
+.uniforme-opzione.is-selected, .gradi-option.is-selected, .copricapo-option.is-selected, .baveri-option.is-selected, .nastrini-option.is-selected, .cravatta-option.is-selected, .cordino-option.is-selected, .gocce-option.is-selected, .reggimento-option.is-selected, .comando-option.is-selected, .corsi-option.is-selected, .missioni-option.is-selected, .brevetti-option.is-selected {
     border: 2px solid #B49A63;
     background: var(--background-secondary, #f7f6f2);
     box-shadow: 0 0 0 2px rgba(180, 154, 99, .12);
@@ -637,40 +570,14 @@
     line-height: 1.2;
 }
 
-.uniforme-opzione:focus-visible,
-.gradi-option:focus-visible,
-.copricapo-option:focus-visible,
-.baveri-option:focus-visible,
-.nastrini-option:focus-visible,
-.cravatta-option:focus-visible,
-.cordino-option:focus-visible,
-.gocce-option:focus-visible,
-.reggimento-option:focus-visible,
-.comando-option:focus-visible,
-.corsi-option:focus-visible,
-.missioni-option:focus-visible,
-.brevetti-option:focus-visible {
+.uniforme-opzione:focus-visible, .gradi-option:focus-visible, .copricapo-option:focus-visible, .baveri-option:focus-visible, .nastrini-option:focus-visible, .cravatta-option:focus-visible, .cordino-option:focus-visible, .gocce-option:focus-visible, .reggimento-option:focus-visible, .comando-option:focus-visible, .corsi-option:focus-visible, .missioni-option:focus-visible, .brevetti-option:focus-visible {
     outline: 2px solid #B49A63;
     outline-offset: 2px;
 }
 
-
 @media (max-width: 600px) {
 
-    .uniforme-categorie,
-    .uniforme-opzioni-grid,
-    .gradi-grid,
-    .copricapo-grid,
-    .baveri-grid,
-    .nastrini-grid,
-    .cravatta-grid,
-    .cordino-grid,
-    .gocce-grid,
-    .reggimento-grid,
-    .comando-grid,
-    .corsi-grid,
-    .missioni-grid,
-    .brevetti-grid {
+    .uniforme-categorie, .uniforme-opzioni-grid, .gradi-grid, .copricapo-grid, .baveri-grid, .nastrini-grid, .cravatta-grid, .cordino-grid, .gocce-grid, .reggimento-grid, .comando-grid, .corsi-grid, .missioni-grid, .brevetti-grid {
         grid-template-columns: 1fr;
     }
 }

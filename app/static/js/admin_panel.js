@@ -1,4 +1,4 @@
-/* Interazioni pannello amministrativo: blocchi carriera profilo, 'In corso' e ricerca cataloghi. */
+/* Interazioni pannello amministrativo: blocchi carriera profilo, 'In corso', ricerca tabelle e anteprima upload. */
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const endInput = container.querySelector("[data-date-field='data_fine']");
         if (!cb || !endInput) return;
 
+        // Se l'incarico è ancora in corso, svuota e disabilita il campo data fine
         if (cb.checked) {
             endInput.value = "";
         }
@@ -15,6 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
         endInput.required = !cb.checked;
     }
 
+    // Usa la delegazione degli eventi così funziona anche sui mini-form clonati dinamicamente
     document.addEventListener("change", function (event) {
         if (event.target.matches("[data-in-corso]")) {
             const scope = event.target.closest(".admin-career-item");
@@ -26,12 +28,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const builder = document.getElementById("admin-career-builder");
     const defaultContainer = document.getElementById("admin-career-items");
     const globalFeedback = document.getElementById("admin-career-global-feedback");
+
+    // Indicizza i <template> nascosti per nome sezione (es. "Incarichi", "Corsi", ...)
     const templatesBySection = new Map();
     document.querySelectorAll("template[data-section-name]").forEach(function (tpl) {
         templatesBySection.set(tpl.dataset.sectionName, tpl);
     });
 
+    // Attiva la gestione mini-form solo sulle pagine che contengono effettivamente i template carriera
     if (templatesBySection.size > 0) {
+        // Mostra o nasconde un messaggio di esito/errore nel box indicato
         function mostraFeedback(box, messaggio, isError) {
             if (!box) return;
             box.textContent = messaggio;
@@ -40,6 +46,7 @@ document.addEventListener("DOMContentLoaded", function () {
             box.hidden = !messaggio;
         }
 
+        // Aggiorna la lista riepilogativa in pagina dopo un salvataggio riuscito via API
         function aggiungiVoceAllaLista(sezione, descrizione) {
             const box = document.querySelector('[data-section-list="' + sezione + '"]');
             if (!box) return;
@@ -51,14 +58,17 @@ document.addEventListener("DOMContentLoaded", function () {
             item.textContent = "• " + descrizione;
             box.appendChild(item);
 
+            // Incrementa il contatore visivo della sezione
             const countEl = box.querySelector("[data-section-count]");
             if (countEl) {
                 countEl.textContent = String((parseInt(countEl.textContent || "0", 10) || 0) + 1);
             }
         }
 
+        // Collega il click a tutti i pulsanti di aggiunta o modifica voce carriera
         document.querySelectorAll("[data-add-career]").forEach(function (btn) {
             btn.addEventListener("click", function () {
+                // Recupera il <template> della sezione richiesta e il contenitore di destinazione
                 const section = btn.dataset.addCareer;
                 const tpl = templatesBySection.get(section);
                 const container = btn.dataset.targetContainer
@@ -66,11 +76,13 @@ document.addEventListener("DOMContentLoaded", function () {
                     : defaultContainer;
                 if (!tpl || !container) return;
 
+                // Pulisce eventuali messaggi di feedback precedenti nel box associato
                 const feedbackEl = btn.dataset.feedbackBox
                     ? document.getElementById(btn.dataset.feedbackBox)
                     : globalFeedback;
                 mostraFeedback(feedbackEl, "", false);
 
+                // Clona il template (così l'originale resta riusabile) e configura API e box feedback
                 const fragment = tpl.content.cloneNode(true);
                 const miniForm = fragment.querySelector("form.admin-career-item");
                 if (miniForm) {
@@ -78,13 +90,16 @@ document.addEventListener("DOMContentLoaded", function () {
                     if (apiUrl) miniForm.dataset.careerApiUrl = apiUrl;
                     if (btn.dataset.feedbackBox) miniForm.dataset.feedbackBox = btn.dataset.feedbackBox;
 
+                    // Se sono presenti editId e prefill, attiva la modalità "Modifica" precompilata
                     if (btn.dataset.editId && btn.dataset.prefill) {
+                        // Passa target_id al backend per aggiornare la riga esistente invece di crearne una nuova
                         const hiddenId = document.createElement("input");
                         hiddenId.type = "hidden";
                         hiddenId.name = "target_id";
                         hiddenId.value = btn.dataset.editId;
                         miniForm.appendChild(hiddenId);
 
+                        // Ripristina i valori attuali della voce nei rispettivi campi del form
                         try {
                             const prefill = JSON.parse(btn.dataset.prefill);
                             Object.entries(prefill).forEach(function ([key, val]) {
@@ -98,17 +113,20 @@ document.addEventListener("DOMContentLoaded", function () {
                             });
                         } catch (_) {}
 
+                        // Adatta il testo del pulsante di salvataggio alla modifica
                         const submitBtn = miniForm.querySelector('button[type="submit"]');
                         if (submitBtn) submitBtn.textContent = "Salva modifica";
                     }
                 }
 
+                // Inserisce il mini-form in pagina e sincronizza il campo data fine con "In corso"
                 container.appendChild(fragment);
                 const lastItem = container.lastElementChild;
                 if (lastItem) syncInCorso(lastItem);
             });
         });
 
+        // Consente di chiudere/rimuovere un mini-form ancora non inviato
         document.addEventListener("click", function (event) {
             const removeBtn = event.target.closest(".admin-career-remove");
             if (!removeBtn) return;
@@ -116,6 +134,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (item) item.remove();
         });
 
+        // Intercetta il submit dei mini-form e invia i dati tramite fetch POST (FormData)
         document.addEventListener("submit", function (event) {
             const miniForm = event.target.closest("form.admin-career-item");
             if (!miniForm) return;
@@ -142,6 +161,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     });
                 })
                 .then(function (data) {
+                    // Aggiorna la vista in pagina, chiude il mini-form e mostra conferma esterna
                     aggiungiVoceAllaLista(data.sezione, data.descrizione);
                     miniForm.remove();
                     mostraFeedback(outerFeedback, "Voce aggiunta a " + data.sezione + ": " + data.descrizione, false);
@@ -159,6 +179,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const noResultsRow = document.getElementById(noResultsId);
         if (!searchInput || rows.length === 0) return;
 
+        // Filtra le righe direttamente lato client nascondendo quelle non corrispondenti
         searchInput.addEventListener("input", function () {
             const query = searchInput.value.trim().toLowerCase();
             let visible = 0;
@@ -181,7 +202,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return (row.dataset.name || "") + " " + (row.dataset.sede || "");
     });
 
-    // 4. Anteprima upload simbolo nel form reggimento
+    // 4. Anteprima upload simbolo nel form reggimento (con controlli tipo e dimensione)
     const symbolInput = document.getElementById("simbolo_file");
     const symbolPreview = document.getElementById("symbol-preview");
     const symbolPlaceholder = document.getElementById("symbol-placeholder");
@@ -200,6 +221,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 symbolInput.value = "";
                 return;
             }
+            // Libera l'eventuale URL temporaneo precedente prima di creare la nuova anteprima
             if (previewUrl) URL.revokeObjectURL(previewUrl);
             previewUrl = URL.createObjectURL(file);
             symbolPreview.src = previewUrl;

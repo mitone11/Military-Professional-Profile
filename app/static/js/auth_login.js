@@ -1,8 +1,10 @@
+/* Gestione autenticazione: passaggio Login/Registrazione, validazione live e popup messaggi. */
+
 let modalita = "login";
 
 const DOMINIO_EMAIL = "@esercito.difesa.it";
 
-// Riferimenti DOM
+// Riferimenti agli elementi HTML principali del form e del toggle password
 const authContainer = document.getElementById("auth-container");
 const loginForm = document.getElementById("login-form");
 const formTitle = document.getElementById("form-title");
@@ -19,12 +21,15 @@ const togglePassword = document.getElementById("toggle-password");
 const iconEyeClosed = togglePassword.querySelector(".icon-eye-closed");
 const iconEyeOpen = togglePassword.querySelector(".icon-eye-open");
 
+// Mostra o nasconde la password in chiaro alternando l'icona dell'occhio
+// (usa toggleAttribute perché sugli <svg> la proprietà .hidden di HTMLElement non esiste)
 function impostaVisibilitaPassword(visibile) {
     passwordInput.type = visibile ? "text" : "password";
-    iconEyeClosed.hidden = visibile;
-    iconEyeOpen.hidden = !visibile;
+    iconEyeClosed.toggleAttribute("hidden", visibile);
+    iconEyeOpen.toggleAttribute("hidden", !visibile);
 }
 
+// Elementi della checklist live dei requisiti password (visibili in registrazione)
 const passwordRequirements = document.getElementById("password-requirements");
 const requisiti = {
     length: document.getElementById("req-length"),
@@ -39,9 +44,10 @@ const switchText = document.getElementById("switch-text");
 
 
 // ==========================================
-// 1. VALIDAZIONE
+// 1. VALIDAZIONE LATO CLIENT
 // ==========================================
 
+// Verifica tutti i requisiti di robustezza e restituisce stato singolo + validità complessiva
 function valutaPassword(password) {
     const controlli = {
         length: password.length >= 8,
@@ -54,6 +60,7 @@ function valutaPassword(password) {
     return { controlli, valida };
 }
 
+// In registrazione controlla che l'email termini con il dominio istituzionale previsto
 function controllaEmail() {
     if (modalita !== "register") return true;
 
@@ -73,6 +80,7 @@ function controllaEmail() {
     return valida;
 }
 
+// Aggiorna in tempo reale i colori (verde/rosso) dei requisiti della password
 function controllaPassword() {
     if (modalita !== "register") return true;
 
@@ -87,6 +95,7 @@ function controllaPassword() {
     return valida;
 }
 
+// Verifica che il campo di conferma coincida con la password inserita
 function controllaConfermaPassword() {
     if (modalita !== "register") return true;
 
@@ -109,6 +118,7 @@ function controllaConfermaPassword() {
 // 2. CAMBIO MODALITÀ E PULIZIA
 // ==========================================
 
+// Ripulisce campi, feedback e colori quando si passa da login a registrazione (o viceversa)
 function pulisciCampi() {
     emailInput.value = "";
     passwordInput.value = "";
@@ -126,6 +136,7 @@ function pulisciCampi() {
     impostaVisibilitaPassword(false);
 }
 
+// Adatta titolo, testo bottone, action del form e campi visibili tra "login" e "register"
 function impostaModalita(nuovaModalita) {
     modalita = nuovaModalita;
     const isReg = modalita === "register";
@@ -154,14 +165,17 @@ function impostaModalita(nuovaModalita) {
 // 3. EVENT LISTENER E INIZIALIZZAZIONE
 // ==========================================
 
+// Imposta la modalità iniziale letta dal server via data-modalita
 impostaModalita(authContainer.dataset.modalita === "register" ? "register" : "login");
 
+// Toggle tra form di accesso e form di registrazione
 switchLink.addEventListener("click", (event) => {
     event.preventDefault();
     pulisciCampi();
     impostaModalita(modalita === "login" ? "register" : "login");
 });
 
+// Controlli live durante la digitazione nei campi
 emailInput.addEventListener("input", () => controllaEmail());
 passwordInput.addEventListener("input", () => {
     controllaPassword();
@@ -173,6 +187,7 @@ togglePassword.addEventListener("click", () => {
     impostaVisibilitaPassword(passwordInput.type === "password");
 });
 
+// Impedisce l'invio della registrazione se almeno una validazione client fallisce
 loginForm.addEventListener("submit", (event) => {
     if (modalita !== "register") return;
 
@@ -214,6 +229,7 @@ passwordInput.addEventListener("focus", () => {
     }
 });
 
+// Chiude e rimuove i popup dei flash message di errore/conferma
 document.querySelectorAll(".close-popup").forEach((button) => {
     button.addEventListener("click", () => {
         button.closest(".popup-overlay").remove();

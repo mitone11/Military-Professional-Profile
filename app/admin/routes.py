@@ -14,7 +14,6 @@ from flask import (
 )
 from flask_login import current_user, login_required
 
-admin = Blueprint("admin", __name__, url_prefix="/admin")
 from app.admin.services import (
     _costruisci_campi_aggiunta_admin,
     aggiorna_reggimento,
@@ -38,6 +37,7 @@ from app.admin.services import (
 )
 from app.models.models import Regiment, db
 
+admin = Blueprint("admin", __name__, url_prefix="/admin")
 
 def admin_required(view):
     @wraps(view)
@@ -59,10 +59,10 @@ def admin_required(view):
 def dashboard():
     riepilogo = ottieni_riepilogo_dashboard_admin()
     kpi_cards = [
-        {"label": "Iscrizioni in attesa", "value": riepilogo["iscrizioni_in_attesa"], "sub": "Account da verificare", "cls": ""},
-        {"label": "Segnalazioni carriera", "value": riepilogo["segnalazioni_in_attesa"], "sub": "In attesa di verifica", "cls": ""},
-        {"label": "Utenti attivi", "value": riepilogo["utenti_attivi"], "sub": "Account approvati", "cls": "kpi-success"},
-        {"label": "Utenti online", "value": riepilogo["utenti_online"], "sub": "Attivi negli ultimi 5 min", "cls": "kpi-online"},
+        {"label": "Iscrizioni in attesa", "value": riepilogo["iscrizioni_in_attesa"], "sub": "Account da verificare"},
+        {"label": "Segnalazioni carriera", "value": riepilogo["segnalazioni_in_attesa"], "sub": "In attesa di verifica"},
+        {"label": "Utenti attivi", "value": riepilogo["utenti_attivi"], "sub": "Account approvati"},
+        {"label": "Utenti online", "value": riepilogo["utenti_online"], "sub": "Attivi negli ultimi 5 min"},
     ]
     sezioni_dashboard = [
         {
@@ -146,10 +146,6 @@ def gestisci_iscrizione(user_id):
         except ValueError as errore:
             return jsonify({"error": str(errore)}), 400
 
-    contesto = recupera_contesto_profilo_admin(user_id)
-    if contesto is None:
-        abort(404)
-
     if request.method in ("PUT", "PATCH"):
         payload = request.get_json(silent=True) or request.form
         azione = (payload.get("action") or "save").strip()
@@ -192,7 +188,9 @@ def gestisci_iscrizione(user_id):
             current_app.logger.exception("Errore durante la gestione dell'iscrizione #%s", user_id)
             flash("Errore durante il salvataggio del profilo.", "error")
             return redirect(url_for("admin.gestisci_iscrizione", user_id=user_id))
-
+    contesto = recupera_contesto_profilo_admin(user_id)
+    if contesto is None:
+        abort(404)
     oggi = date.today()
     return render_template(
         "admin/gestisci_iscrizione.html",
@@ -419,7 +417,7 @@ def elimina_catalogo(categoria, item_id):
 
 
 # ==========================================
-# REGGIMENTI (ESISTENTE, MANTENUTO E PROTETTO)
+# REGGIMENTI
 # ==========================================
 
 @admin.route("/reggimenti")

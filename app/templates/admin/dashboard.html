@@ -12,7 +12,7 @@
 {% block admin_content %}
     <section class="admin-kpi-grid">
         {% for kpi in kpi_cards %}
-        <div class="admin-kpi-card {{ kpi.cls }}">
+        <div class="admin-kpi-card">
             <span class="admin-kpi-label">{{ kpi.label }}</span>
             <span class="admin-kpi-value">{{ kpi.value }}</span>
             <span class="admin-kpi-sub">{{ kpi.sub }}</span>

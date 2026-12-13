@@ -1,5 +1,6 @@
-/* Logica della pagina personale carriera: modale segnalazione, fetch voci e controllo allegati. */
+/* Logica della pagina personale carriera: modale segnalazione, fetch voci e validazione allegati. */
 
+// Riferimenti agli elementi della modale, del form e dei controlli allegati
 const modal = document.getElementById("report-modal");
 const closeBtn = modal?.querySelector(".career-modal-close");
 const openButtons = document.querySelectorAll(".career-report-button");
@@ -13,17 +14,20 @@ const fileInput = document.getElementById("report-attachments");
 const fileListBox = document.getElementById("report-file-list");
 const errorBox = document.getElementById("report-file-error");
 
+// Limiti e URL API letti dagli attributi data-* generati da Flask/Config
 const maxFiles = parseInt(form?.dataset.maxFiles || "3", 10);
 const allowedExt = (form?.dataset.allowedExtensions || "").split(",").filter(Boolean);
 const maxBytes = parseInt(form?.dataset.maxFileSize || "0", 10);
 const vociBaseUrl = form?.dataset.vociUrl || "/api/mia-carriera/voci";
 
+// Mostra o nasconde il messaggio di errore relativo agli allegati
 function mostraErroreFile(msg) {
     if (!errorBox) return;
     errorBox.textContent = msg;
     errorBox.hidden = !msg;
 }
 
+// Elenca in modo sicuro (textContent) i file selezionati dall'utente
 function mostraListaFile(files) {
     if (!fileListBox) return;
     fileListBox.innerHTML = "";
@@ -42,6 +46,7 @@ function mostraListaFile(files) {
     fileListBox.hidden = false;
 }
 
+// Nasconde e resetta la select dei dati esistenti (usata solo per segnalazioni di tipo "aggiunta")
 function nascondiVoci() {
     if (!datoGroup || !datoSelect) return;
     datoGroup.hidden = true;
@@ -49,6 +54,7 @@ function nascondiVoci() {
     datoSelect.innerHTML = '<option value="">Seleziona il dato...</option>';
 }
 
+// Ripristina il form di segnalazione allo stato pulito iniziale
 function resetFormSegnalazione() {
     if (form) form.reset();
     nascondiVoci();
@@ -56,6 +62,7 @@ function resetFormSegnalazione() {
     mostraErroreFile("");
 }
 
+// Apre la modale preimpostando la sezione da cui è partito il click e blocca lo scroll sotto
 function apriForm(sezione) {
     if (!modal) return;
     resetFormSegnalazione();
@@ -66,6 +73,7 @@ function apriForm(sezione) {
     document.body.style.overflow = "hidden";
 }
 
+// Chiude la modale, ripristina lo scroll della pagina e svuota i campi
 function chiudiForm() {
     if (!modal) return;
     modal.style.display = "none";
@@ -74,6 +82,7 @@ function chiudiForm() {
     resetFormSegnalazione();
 }
 
+// Carica via fetch le voci attuali della sezione per permettere di indicare il dato da correggere
 function caricaVociSezione(sezione) {
     if (!datoGroup || !datoSelect || !sezione) return;
     datoGroup.hidden = false;
@@ -118,12 +127,14 @@ function caricaVociSezione(sezione) {
         });
 }
 
+// Apertura modale dai pulsanti "Segnala errore o dato mancante" di ogni sezione
 openButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
         apriForm(btn.dataset.sezione || "");
     });
 });
 
+// Chiusura modale da pulsante X, click sullo sfondo o tasto Escape
 if (closeBtn) {
     closeBtn.addEventListener("click", chiudiForm);
 }
@@ -140,6 +151,7 @@ document.addEventListener("keydown", function (event) {
     }
 });
 
+// Mostra e popola la tendina "Dato interessato" solo quando il tipo scelto è "correzione"
 if (tipoSelect) {
     tipoSelect.addEventListener("change", function () {
         if (tipoSelect.value === "correzione") {
@@ -150,6 +162,7 @@ if (tipoSelect) {
     });
 }
 
+// Validazione immediata lato client di numero, estensione e dimensione degli allegati
 if (fileInput) {
     fileInput.addEventListener("change", function () {
         mostraErroreFile("");

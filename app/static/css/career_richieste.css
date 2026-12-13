@@ -1,6 +1,4 @@
-.career-header .career-photo,
-.career-header .career-photo-regiment,
-.career-header .career-info p {
+.career-header .career-photo, .career-header .career-photo-regiment, .career-header .career-info p {
     display: none !important;
 }
 
@@ -58,8 +56,7 @@
     flex-wrap: wrap;
 }
 
-.richiesta-kind-badge,
-.richiesta-status {
+.richiesta-kind-badge, .richiesta-status {
     font-size: .78rem;
     padding: 5px 9px;
     border-radius: 20px;
@@ -168,14 +165,6 @@
 .richiesta-admin-response-rifiutato {
     background: #fef2f2;
     border: 1px solid #fecaca;
-}
-
-.richieste-empty {
-    padding: 15px;
-    text-align: center;
-    color: var(--text-secondary, #777);
-    border: 1px dashed var(--border-color, #ccc);
-    border-radius: 8px;
 }
 
 @media (max-width: 800px) {

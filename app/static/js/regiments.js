@@ -1,14 +1,16 @@
-// 1. Elementi HTML
+/* Mappa interattiva dei reggimenti (Leaflet + OpenStreetMap): marker, popup e ricerca laterale. */
+
+// 1. Riferimenti agli elementi HTML e all'endpoint JSON dei reggimenti
 const mapElement = document.getElementById("map");
 const apiUrl = mapElement.dataset.apiUrl;
 const searchInput = document.getElementById("search-regiments");
 const resultsContainer = document.getElementById("regiments-results");
 const regimentsCount = document.getElementById("regiments-count");
 
-// 2. Creiamo la mappa
+// 2. Creazione dell'istanza mappa Leaflet
 const map = L.map("map");
 
-// 3. Limiti geografici dell'Italia
+// 3. Limiti geografici e vista iniziale centrata sull'Italia
 const italiaBounds = L.latLngBounds(
     [35.0, 6.0],
     [48.0, 19.0]
@@ -19,7 +21,7 @@ map.setMinZoom(5);
 map.setMaxZoom(12);
 map.setView([41.9028, 12.4964], 5);
 
-// 4. Cartografia
+// 4. Layer cartografico fornito dai tile di OpenStreetMap
 L.tileLayer(
     "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     {
@@ -27,13 +29,13 @@ L.tileLayer(
     }
 ).addTo(map);
 
-// 5. Stato dati e marker associati ai reggimenti
+// 5. Stato dati caricati dall'API e indice id -> marker Leaflet
 let dati = [];
 let totaleMarker = 0;
 const markerPerId = {};
 
+// Crea il marker Leaflet con popup costruito in sicurezza via DOM (createElement + textContent)
 function creaMarker(localita) {
-    // Crea il marker Leaflet con popup (sede, coordinate Google Maps e link scheda)
     if (localita.latitudine == null || localita.longitudine == null) {
         return;
     }
@@ -46,6 +48,7 @@ function creaMarker(localita) {
     titolo.textContent = localita.nome;
     popup.appendChild(titolo);
 
+    // Gestisce sia percorsi relativi in /static/ sia URL esterni/assoluti
     if (localita.simbolo) {
         const img = document.createElement("img");
         img.src = (localita.simbolo.startsWith("http") || localita.simbolo.startsWith("/"))
@@ -63,6 +66,7 @@ function creaMarker(localita) {
     sedeEl.textContent = `Sede: ${localita.sede || "Non specificata"}`;
     popup.appendChild(sedeEl);
 
+    // Link esterno alle indicazioni stradali su Google Maps
     const coordEl = document.createElement("p");
     coordEl.style.margin = "0 0 8px";
     coordEl.style.fontSize = "12px";
@@ -87,12 +91,13 @@ function creaMarker(localita) {
         direction: "top"
     });
 
+    // Salva il riferimento per permettere alla sidebar di centrare subito la mappa sul reparto scelto
     markerPerId[localita.id] = marker;
     totaleMarker += 1;
 }
 
+// Popola la lista laterale con i reggimenti filtrati e collega il click al rispettivo marker
 function mostraRisultati(lista) {
-    // Popola la lista laterale con i reggimenti filtrati collegandoli ai rispettivi marker
     resultsContainer.innerHTML = "";
 
     if (lista.length === 0) {
@@ -116,6 +121,7 @@ function mostraRisultati(lista) {
         risultato.appendChild(nome);
         risultato.appendChild(sede);
 
+        // Al click nella sidebar centra la mappa sul marker e ne apre il popup
         risultato.addEventListener("click", () => {
             const marker = markerPerId[localita.id];
             if (!marker) {
@@ -129,7 +135,7 @@ function mostraRisultati(lista) {
     });
 }
 
-// 7. Ricerca per nome o città
+// 6. Filtro live lato client per nome del reggimento o città sede
 searchInput.addEventListener("input", () => {
     const ricerca = searchInput.value.trim().toLowerCase();
 
@@ -142,8 +148,8 @@ searchInput.addEventListener("input", () => {
     mostraRisultati(risultati);
 });
 
+// 7. Caricamento iniziale dei reggimenti tramite fetch GET verso l'API JSON
 function caricaReggimenti() {
-    // Carica i reggimenti dall'API e popola mappa, sidebar e contatore
     fetch(apiUrl)
         .then((response) => {
             if (!response.ok) {

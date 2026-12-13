@@ -10,12 +10,12 @@
     </p>
 
     <section class="admin-kpi-grid">
-        {% for label, value, sub, cls in [
-            ('In attesa', kpi.in_attesa, 'Da verificare', ''),
-            ('Confermate', kpi.confermate, 'Richieste accolte', 'kpi-success'),
-            ('Rifiutate', kpi.rifiutate, 'Richieste respinte', '')
+        {% for label, value, sub in [
+            ('In attesa', kpi.in_attesa, 'Da verificare'),
+            ('Confermate', kpi.confermate, 'Richieste accolte'),
+            ('Rifiutate', kpi.rifiutate, 'Richieste respinte')
         ] %}
-        <div class="admin-kpi-card {{ cls }}">
+        <div class="admin-kpi-card">
             <span class="admin-kpi-label">{{ label }}</span>
             <span class="admin-kpi-value">{{ value }}</span>
             <span class="admin-kpi-sub">{{ sub }}</span>
