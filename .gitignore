@@ -15,3 +15,4 @@ instance/*.db
 instance/*.db-shm
 instance/*.db-wal
 instance/uploads/
+app/static/images/profiles/
